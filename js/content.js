@@ -29,7 +29,14 @@ window.PORTFOLIO = {
     email: "alexandre.yung@edu.devinci.fr",
     linkedin: "https://www.linkedin.com/in/alexandre-yung",
     cv: "cv/CV_Alexandre_YUNG.pdf",
-    photo: "images/profile.jpg"
+    photo: "images/profile.jpg",
+    // Chiffres clés affichés sous l'introduction
+    stats: [
+      { value: "45+", label: { fr: "pièces conçues aux normes FIA", en: "parts designed to FIA rules" } },
+      { value: "30", label: { fr: "étudiants encadrés en Formula Student", en: "students led in Formula Student" } },
+      { value: { fr: "5 mois", en: "5 months" }, label: { fr: "en bureau d'études, South Racing", en: "in a design office, South Racing" } },
+      { value: "Dakar", label: { fr: "et championnat du monde W2RC", en: "and W2RC world championship" } }
+    ]
   },
 
   about: {

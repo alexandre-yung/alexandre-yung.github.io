@@ -17,6 +17,8 @@
       "beyond.lead": "Ce qui m'anime en dehors du bureau d'études : l'engagement associatif, l'endurance et la musique.",
       "hero.seeProjects": "Voir les projets",
       "hero.cv": "Télécharger le CV",
+      "hero.chipA": "Directeur Technique · Formula Student",
+      "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "Tous",
       "card.model": "Modèle 3D",
       "contact.lead": "Une question sur un projet, une offre de stage ? Écrivez-moi, je réponds rapidement.",
@@ -53,6 +55,8 @@
       "beyond.lead": "What drives me outside the design office: volunteering, endurance sport and music.",
       "hero.seeProjects": "View projects",
       "hero.cv": "Download resume",
+      "hero.chipA": "Technical Director · Formula Student",
+      "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "All",
       "card.model": "3D model",
       "contact.lead": "A question about a project or an internship offer? Drop me a line, I reply quickly.",
@@ -192,6 +196,7 @@
         <a class="card" data-id="${esc(p.id)}" href="project.html?id=${encodeURIComponent(p.id)}${q}">
           <div class="card-media">
             ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(tr(p.title))}" loading="lazy">` : placeholderSVG()}
+            <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
           </div>
           <div class="card-body">
             <div class="card-meta"><span>P-${esc(p.number || "")}</span><span>${esc(p.year || "")}</span></div>
@@ -206,6 +211,10 @@
       const media = m && grid.querySelector(`.card[data-id="${p.id}"] .card-media`);
       if (media && !media.querySelector(".badge3d")) media.insertAdjacentHTML("beforeend", `<span class="badge3d">${ui("card.model")}</span>`);
     }));
+
+    const stats = document.getElementById("hero-stats");
+    if (stats) stats.innerHTML = (DATA.profile.stats || [])
+      .map(st => `<div><dt>${esc(tr(st.value))}</dt><dd>${esc(tr(st.label))}</dd></div>`).join("");
 
     renderExperience();
 
