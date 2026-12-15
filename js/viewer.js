@@ -135,7 +135,7 @@ export async function mountViewer(container, url, onStatus = () => {}, options =
   scene.add(model);
 
   const radius = Math.max(size.x, size.y, size.z) * 0.5 || 1;
-  const grid = new THREE.GridHelper(radius * 6, 30, 0xc9cdd3, 0xe3e5e8);
+  const grid = new THREE.GridHelper(radius * 6, 30, 0xb7d3ee, 0xdbe8f5);
   grid.material.transparent = true;
   grid.material.opacity = 0.7;
   scene.add(grid);
