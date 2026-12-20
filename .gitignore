@@ -1,2 +1,14 @@
 .DS_Store
 _*.html
+# CAO source : jamais publiée
+*.step
+*.STEP
+*.stp
+*.STP
+*.sldprt
+*.SLDPRT
+*.sldasm
+*.SLDASM
+*.x_t
+*.igs
+*.iges

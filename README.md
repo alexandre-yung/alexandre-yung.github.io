@@ -1,40 +1,31 @@
 # Portfolio CAO — Alexandre Yung
 
-Site statique (HTML/CSS/JS, aucune installation) avec visualiseur 3D intégré qui lit directement les fichiers **STEP** exportés de SolidWorks.
+Site statique (HTML/CSS/JS, aucune installation) avec visualiseur 3D intégré. Le site n'affiche que des **maillages .glb allégés** : aucun fichier CAO source n'est publié.
 
 ```
 portfolio/
 ├── index.html          page d'accueil (projets, à propos, compétences, contact)
 ├── project.html        page d'un projet (project.html?id=crash-box)
 ├── js/content.js       ← TOUS les textes et la liste des projets : c'est le seul fichier à modifier
-├── models/             ← tes fichiers .step / .stp (ou .glb / .stl)
+├── models/             ← maillages .glb allégés (jamais de .step)
+├── tools/step2glb.py   ← conversion STEP → .glb allégé (à lancer en local)
 ├── images/             ← tes images (une image de couverture par projet, captures, plans…)
 └── cv/                 ← ton CV en PDF
 ```
 
-## Ajouter un modèle 3D (STEP)
+## Ajouter un modèle 3D
 
-1. Dans SolidWorks : **Fichier → Enregistrer sous → STEP AP214 (*.step)**. L'AP214 garde les couleurs.
-2. Nomme le fichier exactement comme l'identifiant du projet et place-le dans `models/` :
+**Ne dépose jamais de .step dans le dépôt** : tout ce qui est dans le dépôt est publié et téléchargeable. Les CAO South Racing appartiennent à l'écurie.
 
-   | Projet | Nom du fichier |
-   |---|---|
-   | Crash box | `models/crash-box.step` |
-   | Carter de pompe à eau | `models/water-pump-housing.step` |
-   | Échappement T3 | `models/t3-exhaust.step` |
-   | Durite filtre → turbo | `models/air-intake-pipe.step` |
-   | Rim check tool | `models/rim-check-tool.step` |
-
-3. C'est tout : le site détecte le fichier tout seul. Le badge « Modèle 3D » apparaît sur la carte, et sur la page du projet le modèle se charge dès qu'il est visible à l'écran. Le visiteur peut le faire tourner, zoomer, afficher les arêtes ou passer en plein écran.
-
-Un fichier `.glb` portant le même nom est détecté aussi. Pour un autre nom ou une autre extension (`.stp`, `.stl`), renseigne `model: "models/mon-fichier.stp"` dans `js/content.js`.
-
-**Conseils**
-- Vise **moins de 20 Mo** par fichier : la conversion prend quelques secondes au-delà. GitHub refuse les fichiers de plus de 100 Mo.
-- Pour un gros assemblage, supprime la visserie et les pièces du commerce avant l'export, ou exporte en **.glb**, qui est plus léger et s'affiche instantanément.
-- Il n'y a pas de bouton de téléchargement, mais un fichier publié sur un site reste techniquement récupérable.
-- **Attention au nom** : sur Mac, le Finder cache souvent l'extension. Si tu tapes `crash-box.step` alors que SolidWorks a déjà ajouté `.STEP`, le fichier devient `crash-box.step.STEP` et n'est pas détecté. Sur GitHub, vérifie que le nom se termine par un seul `.step`.
-- **Modèle mal orienté** (debout, couché ou à l'envers) : ajoute `modelUp: "z"` ou `modelUp: "-y"` au projet dans `js/content.js`.
+1. Convertis le STEP en maillage allégé, **en local** (le .step ne quitte pas ton ordinateur) :
+   ```bash
+   python3 -m venv ~/.venv-cao && ~/.venv-cao/bin/pip install cascadio trimesh fast-simplification
+   ~/.venv-cao/bin/python tools/step2glb.py ~/Desktop/piece.step /tmp/piece.glb 40000
+   npx gltfpack@0.22.0 -i /tmp/piece.glb -o models/<id-du-projet>.glb -cc -noq
+   ```
+   Le résultat ne contient que des triangles (≈ 20–50k), sans arêtes paramétriques : il ne peut pas être réutilisé en CAO.
+2. Dans `js/content.js`, renseigne `model: "models/<id-du-projet>.glb"` sur le projet.
+3. Sans ce champ, la page du projet affiche l'image de couverture à la place du visualiseur. Modèle mal orienté : ajoute `modelUp: "z"` ou `modelUp: "-y"`.
 
 ## Ajouter des images
 

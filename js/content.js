@@ -3,8 +3,8 @@
 
    - Chaque texte peut être { fr: "...", en: "..." } ou une simple chaîne (même texte dans les deux langues).
    - Dans les "body" : une ligne vide = nouveau paragraphe ; des lignes commençant par "- " = liste à puces.
-   - Ajouter un modèle 3D : déposer le fichier dans le dossier models/ puis renseigner
-       model: "models/mon-fichier.step"   (formats acceptés : .step .stp .glb .gltf .stl)
+   - Modèle 3D : uniquement un maillage .glb allégé (jamais le .step d'origine), déposé dans models/,
+       puis  model: "models/mon-fichier.glb". Sans ce champ, l'image de couverture remplace la 3D.
    - Bannière en haut de la page projet : banner: "images/..." (photo réelle de préférence).
      Pour un rendu CAO sur fond clair, ajouter  bannerStyle: "light"  (image entière à droite, texte sombre).
    - Modèle mal orienté ? Ajouter au projet  modelUp: "z"  (couché/debout, Z vers le haut) ou  modelUp: "-y"  (à l'envers).
@@ -207,7 +207,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       tags: ["SolidWorks", "FEA", "GD&T"],
       banner: "images/crash-box/cover.jpg",
       cover: "images/crash-box/cover.jpg",
-      model: "",
+      model: "models/crash-box.glb",
       specs: [
         { label: { fr: "Rôle", en: "Role" }, value: { fr: "Calcul, conception, mise en plan", en: "Analysis, design, drawings" } },
         { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks Simulation · Abaqus" },
@@ -263,13 +263,13 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       banner: "images/water-pump-housing/cover.jpg",
       bannerStyle: "light",
       cover: "images/water-pump-housing/cover.jpg",
-      model: "",
+      model: "models/water-pump-housing.glb",
       specs: [
         { label: { fr: "Rôle", en: "Role" }, value: { fr: "Rétro-ingénierie, CAO, mise en plan", en: "Reverse engineering, CAD, drawings" } },
         { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks" },
         { label: { fr: "Sortie d'eau", en: "Coolant outlet" }, value: { fr: "Verticale → latérale, coude intégré", en: "Vertical → side, integrated bend" } },
         { label: { fr: "Interface", en: "Interface" }, value: { fr: "AN16 (Dash 16) · taraudage M32×1,5", en: "AN16 (Dash 16) · M32×1.5 thread" } },
-        { label: { fr: "Raccord", en: "Fitting" }, value: { fr: "60 € → 30 € (−50 %), série de 8", en: "€60 → €30 (−50%), batch of 8" } },
+        { label: { fr: "Raccord", en: "Fitting" }, value: { fr: "Usiné par le partenaire de l'équipe, ≈ 2× moins cher que le commerce", en: "Machined by the team's partner, ≈ half the off-the-shelf price" } },
         { label: { fr: "Fabrication", en: "Manufacturing" }, value: { fr: "Usinage CNC, partenaire de l'équipe", en: "CNC machining, team partner" } }
       ],
       sections: [
@@ -282,8 +282,8 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
           en: "The housing is the core of the project: it closes the pump and coolant flows through it with complex hydraulic paths, so it demands high precision.\n\n- Survey and reproduction of every interface of the original part: mounting points, sealing face and impeller cavity, so it bolts straight onto the engine\n- Redesign of the outlet channel: the vertical outlet becomes an integrated bend exiting sideways, with a continuous cross-section so the flow is not disturbed\n- M32×1.5 threaded outlet to take an AN16 (Dash 16) fitting\n- Team logo built into the housing"
         }},
         { title: { fr: "Le raccord Dash 16 – M32×1,5", en: "The Dash 16 – M32×1.5 fitting" }, body: {
-          fr: "Pour raccorder la nouvelle sortie, l'adaptateur du commerce coûtait 60 € pièce, en inox. J'ai fait la rétro-ingénierie de ce raccord et l'ai mis en plan pour le faire usiner par le partenaire CNC de South Racing : 30 € pièce sur une série de 8, soit deux fois moins cher.",
-          en: "To connect the new outlet, the off-the-shelf adapter cost €60 each, in stainless steel. I reverse engineered the fitting and drew it up so South Racing's CNC partner could machine it: €30 each in a batch of 8, half the price."
+          fr: "Pour raccorder la nouvelle sortie, il fallait un adaptateur Dash 16 – M32×1,5, disponible dans le commerce en inox. J'ai fait la rétro-ingénierie de ce raccord et l'ai mis en plan : il a été fabriqué par le partenaire d'usinage de l'équipe pour environ deux fois moins cher que l'équivalent du commerce.",
+          en: "Connecting the new outlet required a Dash 16 – M32×1.5 adapter, available off the shelf in stainless steel. I reverse engineered the fitting and produced its drawing: it was made by the team's machining partner for about half the price of the off-the-shelf equivalent."
         }},
         { title: { fr: "Résultat", en: "Outcome" }, body: {
           fr: "Un carter à sortie latérale qui se monte directement à la place de la pièce d'origine, avec ses plans de fabrication, et un raccord produit en interne pour deux fois moins cher que l'équivalent du commerce.",
@@ -309,7 +309,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       tags: ["SolidWorks", { fr: "Rétro-ingénierie", en: "Reverse engineering" }],
       banner: "images/t3-exhaust/cover.jpg",
       cover: "images/t3-exhaust/cover.jpg",
-      model: "",
+      model: "models/t3-exhaust.glb",
       specs: [
         { label: { fr: "Rôle", en: "Role" }, value: { fr: "Relevé, CAO, documentation", en: "Survey, CAD, documentation" } },
         { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks" },
@@ -404,7 +404,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       tags: ["SolidWorks", { fr: "Impression 3D", en: "3D printing" }, { fr: "Tolérancement", en: "Tolerancing" }],
       banner: "images/rim-check-tool/cover.jpg",
       cover: "images/rim-check-tool/cover.jpg",
-      model: "",
+      model: "models/rim-check-tool.glb",
       specs: [
         { label: { fr: "Rôle", en: "Role" }, value: { fr: "Conception, prototypage, déploiement", en: "Design, prototyping, deployment" } },
         { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks" },

@@ -33,8 +33,7 @@
       "project.notFound": "Projet introuvable.",
       "viewer.load": "Afficher le modèle 3D",
       "viewer.loading": "Chargement du modèle…",
-      "viewer.converting": "Conversion du fichier STEP… (quelques secondes)",
-      "viewer.error": "Impossible de charger le modèle 3D.",
+            "viewer.error": "Impossible de charger le modèle 3D.",
       "viewer.none": "Modèle 3D bientôt disponible",
       "viewer.reset": "Recentrer la vue",
       "viewer.edges": "Afficher les arêtes",
@@ -71,8 +70,7 @@
       "project.notFound": "Project not found.",
       "viewer.load": "Show 3D model",
       "viewer.loading": "Loading model…",
-      "viewer.converting": "Converting STEP file… (a few seconds)",
-      "viewer.error": "Could not load the 3D model.",
+            "viewer.error": "Could not load the 3D model.",
       "viewer.none": "3D model coming soon",
       "viewer.reset": "Reset view",
       "viewer.edges": "Show edges",
@@ -122,23 +120,10 @@
     }).join("");
   }
 
-  // Modèle 3D : celui indiqué dans content.js, sinon models/<id>.step ou models/<id>.glb s'il existe.
-  const MODEL_EXTS = ["step", "glb"];
-  const modelCache = {};
+  // Modèle 3D : uniquement le .glb déclaré dans content.js (champ model). Aucune détection réseau,
+  // donc aucune requête vers un fichier absent.
   function findModel(p) {
-    if (!modelCache[p.id]) {
-      const candidates = p.model ? [p.model] : MODEL_EXTS.map(e => `models/${p.id}.${e}`);
-      modelCache[p.id] = (async () => {
-        for (const url of candidates) {
-          try {
-            const res = await fetch(url, { method: "HEAD", cache: "no-store" });
-            if (res.ok) return { url, bytes: +res.headers.get("content-length") || 0 };
-          } catch (e) { /* hors ligne ou file:// */ }
-        }
-        return null;
-      })();
-    }
-    return modelCache[p.id];
+    return Promise.resolve(p.model ? { url: p.model, bytes: 0 } : null);
   }
   function formatSize(bytes) {
     if (!bytes) return "";

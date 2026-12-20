@@ -1,96 +1,21 @@
-/* Visualiseur 3D : STEP / STP (converti dans le navigateur), GLB / GLTF, STL. */
+/* Visualiseur 3D : maillages .glb allégés uniquement (aucune CAO source n'est publiée).
+   Les .glb sont compressés avec meshopt (gltfpack) ; le décodeur est fourni par three.js. */
 
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { STLLoader } from "three/addons/loaders/STLLoader.js";
-
-const OCCT_BASE = "https://cdn.jsdelivr.net/npm/occt-import-js@0.0.22/dist/";
-const DEFAULT_COLOR = 0xb9c0ca;
-
-let occtPromise = null;
-function loadOcct() {
-  if (!occtPromise) {
-    occtPromise = new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = OCCT_BASE + "occt-import-js.js";
-      s.onload = () => window.occtimportjs({ locateFile: name => OCCT_BASE + name }).then(resolve, reject);
-      s.onerror = () => reject(new Error("occt-import-js"));
-      document.head.appendChild(s);
-    });
-  }
-  return occtPromise;
-}
-
-function cadMaterial(color) {
-  return new THREE.MeshStandardMaterial({
-    color, metalness: 0.15, roughness: 0.55,
-    polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1
-  });
-}
-
-async function parseStep(buffer, onStatus) {
-  onStatus("converting");
-  const occt = await loadOcct();
-  const result = occt.ReadStepFile(new Uint8Array(buffer), {
-    linearUnit: "millimeter",
-    linearDeflectionType: "bounding_box_ratio",
-    linearDeflection: 0.001,
-    angularDeflection: 0.5
-  });
-  if (!result.success || !result.meshes.length) throw new Error("STEP vide ou illisible");
-
-  const group = new THREE.Group();
-  for (const m of result.meshes) {
-    const geom = new THREE.BufferGeometry();
-    geom.setAttribute("position", new THREE.Float32BufferAttribute(m.attributes.position.array, 3));
-    if (m.attributes.normal) geom.setAttribute("normal", new THREE.Float32BufferAttribute(m.attributes.normal.array, 3));
-    geom.setIndex(new THREE.Uint32BufferAttribute(Uint32Array.from(m.index.array), 1));
-    if (!m.attributes.normal) geom.computeVertexNormals();
-
-    const base = m.color ? new THREE.Color(m.color[0], m.color[1], m.color[2]) : new THREE.Color(DEFAULT_COLOR);
-    let material = cadMaterial(base);
-
-    // Couleurs par face exportées depuis SolidWorks
-    const faces = m.brep_faces || [];
-    if (faces.some(f => f.color)) {
-      const mats = [cadMaterial(base)];
-      const byColor = new Map();
-      for (const f of faces) {
-        let idx = 0;
-        if (f.color) {
-          const key = f.color.join(",");
-          if (!byColor.has(key)) {
-            byColor.set(key, mats.length);
-            mats.push(cadMaterial(new THREE.Color(f.color[0], f.color[1], f.color[2])));
-          }
-          idx = byColor.get(key);
-        }
-        geom.addGroup(f.first * 3, (f.last - f.first + 1) * 3, idx);
-      }
-      material = mats;
-    }
-    const mesh = new THREE.Mesh(geom, material);
-    mesh.name = m.name || "";
-    group.add(mesh);
-  }
-  return group;
-}
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 
 async function parseGltf(buffer) {
-  const gltf = await new GLTFLoader().parseAsync(buffer, "");
+  const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
+  const gltf = await loader.parseAsync(buffer, "");
   return gltf.scene;
-}
-
-function parseStl(buffer) {
-  const geom = new STLLoader().parse(buffer);
-  geom.computeVertexNormals();
-  return new THREE.Mesh(geom, cadMaterial(new THREE.Color(DEFAULT_COLOR)));
 }
 
 /**
  * Monte le visualiseur dans `container` et charge `url`.
- * onStatus(state) : "downloading" | "converting" | "ready"
+ * onStatus(state) : "downloading" | "ready"
  * options.up : axe du fichier qui doit pointer vers le haut : "y" (défaut), "-y" (retourné), "z" (CAO véhicule), "-z"
  */
 export async function mountViewer(container, url, onStatus = () => {}, options = {}) {
@@ -115,12 +40,7 @@ export async function mountViewer(container, url, onStatus = () => {}, options =
   if (!res.ok) throw new Error("HTTP " + res.status + " — " + url);
   const buffer = await res.arrayBuffer();
 
-  const ext = url.split("?")[0].split(".").pop().toLowerCase();
-  let model;
-  if (ext === "step" || ext === "stp") model = await parseStep(buffer, onStatus);
-  else if (ext === "glb" || ext === "gltf") model = await parseGltf(buffer);
-  else if (ext === "stl") model = parseStl(buffer);
-  else throw new Error("Format non pris en charge : ." + ext);
+  const model = await parseGltf(buffer);
 
   // Axe "vers le haut" du fichier : rotation autour de X pour le ramener sur l'axe Y de la scène
   const UP_ROTATION = { "y": 0, "-y": Math.PI, "z": -Math.PI / 2, "-z": Math.PI / 2 };

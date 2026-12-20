@@ -508,3 +508,8 @@ h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.025em; }
   .project-nav { grid-template-columns: 1fr; }
   .project-nav .next { grid-column: 1; }
 }
+
+/* Pas de maillage 3D : image de couverture à la place du viewer */
+.is-still .viewer-poster { background: none !important; }
+.is-still .viewer-poster::before { display: none; }
+.viewer-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }

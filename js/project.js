@@ -8,7 +8,7 @@ const index = DATA.projects.findIndex(p => p.id === id);
 const project = DATA.projects[index];
 
 let viewer = null;
-let viewerState = "idle"; // idle | downloading | converting | ready | error
+let viewerState = "idle"; // idle | downloading | ready | error
 
 function render() {
   if (!project) {
@@ -53,25 +53,27 @@ function render() {
 let model = null;
 
 function renderViewerChrome() {
+  const block = document.getElementById("viewer-block");
   const poster = document.getElementById("viewer-poster");
-  const btn = document.getElementById("load-model");
-  const hint = document.getElementById("viewer-hint");
   const cover = project.poster || project.cover;
+  block.hidden = model === null || (!model && !cover);
+  if (model === null) return;
 
-  // La visionneuse n'apparaît que si un fichier 3D existe
-  document.getElementById("viewer-block").hidden = !model;
-  if (!model) return;
-
+  // Pas de maillage (ou chargement impossible) : l'image de couverture prend la place du viewer
+  const still = !model || viewerState === "error";
+  block.classList.toggle("is-still", still);
+  document.getElementById("viewer-caption").hidden = still;
+  if (still) {
+    poster.hidden = false;
+    document.getElementById("viewer-overlay").hidden = true;
+    document.getElementById("viewer-tools").hidden = true;
+    document.getElementById("load-model").hidden = true;
+    poster.innerHTML = cover ? `<img src="${esc(cover)}" alt="${esc(tr(project.title))}" width="800" height="600">` : "";
+    return;
+  }
   if (cover) { poster.style.backgroundImage = `url("${cover}")`; poster.classList.add("has-image"); }
-  btn.textContent = ui("viewer.load");
-  const ext = model.url.split(".").pop().toUpperCase();
-  const size = window.Portfolio.formatSize(model.bytes);
-  hint.textContent = ext + (size ? " · " + ui("viewer.size").replace("{size}", size) : "");
-
-  const status = document.getElementById("viewer-status");
-  if (viewerState === "downloading") status.textContent = ui("viewer.loading");
-  if (viewerState === "converting") status.textContent = ui("viewer.converting");
-  if (viewerState === "error") status.textContent = ui("viewer.error");
+  document.getElementById("load-model").textContent = ui("viewer.load");
+  document.getElementById("viewer-status").textContent = ui("viewer.loading");
 }
 
 async function loadModel() {
@@ -83,14 +85,13 @@ async function loadModel() {
   overlay.hidden = false;
   renderViewerChrome();
   try {
-    const { mountViewer } = await import("./viewer.js?v=20261202a");
-    viewer = await mountViewer(el, model.url, state => { viewerState = state; renderViewerChrome(); }, { up: project.modelUp });
+    const { mountViewer } = await import("./viewer.js?v=20261221a");
+    viewer = await mountViewer(el, model.url, state => { viewerState = state; }, { up: project.modelUp });
     overlay.hidden = true;
     document.getElementById("viewer-tools").hidden = false;
   } catch (err) {
-    console.error(err);
+    // Fichier absent ou illisible : on affiche simplement la couverture, sans message d'erreur
     viewerState = "error";
-    overlay.classList.add("error");
     renderViewerChrome();
   }
 }

@@ -1,1 +1,3 @@
-Dépose ici tes fichiers .step / .stp (ou .glb / .stl), puis renseigne model: "models/nom.step" dans js/content.js.
+Maillages 3D allégés (.glb, ~20–40k triangles, compression meshopt) affichés par le visualiseur.
+Ne jamais déposer ici de fichier CAO source (.step, .sldprt…) : il serait publié.
+Pour en ajouter un : renseigner model: "models/<id>.glb" dans js/content.js.
