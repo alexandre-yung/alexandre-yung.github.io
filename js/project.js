@@ -1,6 +1,6 @@
 /* Page projet : textes, fiche technique, galerie, visualiseur 3D. */
 
-const { tr, ui, esc, richText } = window.Portfolio;
+const { tr, isTodo, ui, esc, richText } = window.Portfolio;
 const DATA = window.PORTFOLIO;
 
 const id = new URLSearchParams(location.search).get("id");
@@ -25,7 +25,8 @@ function render() {
   bannerEl.style.setProperty("--banner", banner ? `url("${new URL(banner, location.href).href}")` : "none");
   bannerEl.style.backgroundPosition = project.bannerPosition || "";
   bannerEl.classList.toggle("banner-light", project.bannerStyle === "light");
-  document.getElementById("p-num").textContent = `P-${project.number || ""} · ${project.year || ""}${project.context ? " · " + tr(project.context) : ""}`;
+  document.getElementById("p-num").innerHTML = esc(`P-${project.number || ""} · ${project.year || ""}${project.context ? " · " + tr(project.context) : ""}`) +
+    (project.type === "academic" ? ` <span class="kind-badge">${ui("badge.academic")} · ${ui("badge.group")}</span>` : "");
   document.getElementById("p-title").textContent = tr(project.title);
   document.getElementById("p-summary").textContent = tr(project.summary);
   document.getElementById("p-tags").innerHTML = (project.tags || []).map(t => `<span class="tag">${esc(tr(t))}</span>`).join("");
@@ -33,7 +34,7 @@ function render() {
   document.getElementById("p-sections").innerHTML = (project.sections || [])
     .map(s => `<section><h2>${esc(tr(s.title))}</h2>${richText(s.body)}</section>`).join("");
 
-  document.getElementById("p-specs").innerHTML = (project.specs || [])
+  document.getElementById("p-specs").innerHTML = (project.specs || []).filter(s => !isTodo(s.value))
     .map(s => `<div><dt>${esc(tr(s.label))}</dt><dd>${esc(tr(s.value))}</dd></div>`).join("");
 
   const gallery = project.gallery || [];

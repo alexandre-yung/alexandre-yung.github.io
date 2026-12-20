@@ -482,6 +482,113 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         { src: "images/rim-scraper/cad-v2.jpg", caption: { fr: "V2 : angle porté à 130°", en: "V2: angle increased to 130°" } },
         { src: "images/rim-scraper/cad-v1.jpg", caption: { fr: "V1 sur le porte-moyeu", en: "V1 on the upright" } }
       ]
+    },
+    // ─────────────────────────────────────────────────────────────────────────
+    // PROJETS ACADÉMIQUES (type: "academic") : affichés après les projets South Racing,
+    // avec le badge « Projet académique · ESILV » et la mention « projet de groupe ».
+    // Les valeurs "TODO" ne sont jamais affichées sur le site : remplace-les par les vrais chiffres.
+    // ─────────────────────────────────────────────────────────────────────────
+    {
+      id: "fracture-mechanics",
+      type: "academic",
+      number: "07",
+      year: "2026",
+      context: { fr: "ESILV · Master Modélisation & Mécanique Numérique", en: "ESILV · MSc Modelling & Computational Mechanics" },
+      title: { fr: "Mécanique de la rupture : réseau de fusibles en nid d'abeille", en: "Fracture mechanics: honeycomb fuse network" },
+      summary: {
+        fr: "Simulation sous MATLAB de la propagation d'une fissure dans un réseau 2D de fusibles en nid d'abeille (48 × 96), puis identification du facteur d'intensité de contraintes par développement de Williams et calcul de la ténacité Kc.",
+        en: "MATLAB simulation of crack growth in a 2D honeycomb fuse network (48 × 96), followed by identification of the stress intensity factor through the Williams expansion and calculation of the toughness Kc."
+      },
+      highlight: "TODO", // TODO : résultat chiffré à mettre en avant sur la carte, ex. { fr: "Kc = … ", en: "Kc = …" }
+      tags: [{ fr: "Calcul", en: "Analysis" }, "FEA", "MATLAB"],
+      banner: "images/fracture-mechanics/cover.jpg",
+      cover: "images/fracture-mechanics/cover.jpg",
+      model: "",
+      specs: [
+        { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet de groupe, ESILV", en: "Group project, ESILV" } },
+        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe
+        { label: { fr: "Outils", en: "Tools" }, value: "MATLAB" },
+        { label: { fr: "Réseau", en: "Lattice" }, value: { fr: "Nid d'abeille 2D, 48 × 96", en: "2D honeycomb, 48 × 96" } },
+        { label: { fr: "Chargement", en: "Loading" }, value: { fr: "Type CT (compact tension)", en: "CT type (compact tension)" } },
+        { label: { fr: "Mode", en: "Mode" }, value: { fr: "Mode III (antiplan)", en: "Mode III (antiplane)" } },
+        { label: { fr: "Ténacité", en: "Toughness" }, value: "TODO" } // TODO : valeur de Kc et unité
+      ],
+      sections: [
+        { title: { fr: "L'objectif", en: "The goal" }, body: {
+          fr: "Étudier la rupture d'un matériau fragile avec un modèle discret : un réseau de fusibles, où chaque lien casse lorsqu'il dépasse un seuil. La fissure progresse ainsi lien par lien, et l'on peut confronter cette simulation à la théorie de la mécanique linéaire de la rupture.",
+          en: "Study the fracture of a brittle material with a discrete model: a fuse network, in which each link breaks once it exceeds a threshold. The crack then grows link by link, and the simulation can be compared with linear elastic fracture mechanics theory."
+        }},
+        { title: { fr: "Le modèle", en: "The model" }, body: {
+          fr: "- Réseau 2D en nid d'abeille de 48 × 96\n- Chargement de type CT (compact tension), à partir d'une entaille initiale\n- Problème scalaire, analogue au mode III (cisaillement antiplan)\n- Implémentation sous MATLAB (TODO : critère de rupture des liens et pilotage du chargement)",
+          en: "- 2D honeycomb lattice, 48 × 96\n- CT-type (compact tension) loading, starting from an initial notch\n- Scalar problem, analogous to mode III (antiplane shear)\n- Implemented in MATLAB (TODO: link failure criterion and load control)"
+        }},
+        { title: { fr: "Identification du facteur d'intensité de contraintes", en: "Identifying the stress intensity factor" }, body: {
+          fr: "Le champ de déplacement autour de la pointe de fissure est ajusté sur le développement asymptotique de Williams en mode III. Le terme principal de ce développement donne le facteur d'intensité de contraintes. En le suivant au fil de la propagation, en fonction de la position de la pointe de fissure, on en déduit la ténacité Kc.\n\nPour valider l'identification, le champ de déplacement reconstruit à partir de l'ajustement est comparé au champ simulé.",
+          en: "The displacement field around the crack tip is fitted with the mode III Williams asymptotic expansion. The leading term of this expansion gives the stress intensity factor. Tracking it as the crack grows, against the crack tip position, gives the toughness Kc.\n\nTo validate the identification, the displacement field rebuilt from the fit is compared with the simulated field."
+        }},
+        { title: { fr: "Résultats", en: "Results" }, body: {
+          fr: "- Évolution du facteur d'intensité de contraintes avec la position de la pointe de fissure, et valeur de Kc (TODO : valeur et dispersion)\n- Bon accord entre champ ajusté et champ simulé (TODO : à confirmer, écart mesuré)\n- Film de la propagation de la fissure dans le réseau",
+          en: "- Stress intensity factor versus crack tip position, and value of Kc (TODO: value and scatter)\n- Agreement between fitted and simulated fields (TODO: confirm, measured error)\n- Film of the crack growing through the lattice"
+        }}
+      ],
+      gallery: [
+        { src: "images/fracture-mechanics/cover.jpg", caption: { fr: "Réseau de fusibles fissuré", en: "Cracked fuse network" } },
+        { src: "images/fracture-mechanics/kc-vs-xtip.jpg", caption: { fr: "Facteur d'intensité de contraintes en fonction de la position de la pointe", en: "Stress intensity factor versus crack tip position" } },
+        { src: "images/fracture-mechanics/fit-vs-sim.jpg", caption: { fr: "Champ de déplacement : ajusté (Williams) et simulé", en: "Displacement field: fitted (Williams) and simulated" } },
+        { src: "images/fracture-mechanics/crack.jpg", caption: { fr: "Propagation de la fissure", en: "Crack growth" } }
+        // TODO (optionnel) : film de la propagation, ex. images/fracture-mechanics/crack.mp4
+      ]
+    },
+    {
+      id: "backward-facing-step",
+      type: "academic",
+      number: "08",
+      year: "2026",
+      context: { fr: "ESILV · Master Modélisation & Mécanique Numérique", en: "ESILV · MSc Modelling & Computational Mechanics" },
+      title: { fr: "CFD : marche descendante (backward-facing step)", en: "CFD: backward-facing step" },
+      summary: {
+        fr: "Simulation sous Ansys Fluent de l'écoulement derrière une marche descendante, en régime laminaire puis turbulent : maillage, mise en données, analyse de la zone de recirculation et du point de recollement.",
+        en: "Ansys Fluent simulation of the flow past a backward-facing step, first laminar then turbulent: meshing, solver set-up, and analysis of the recirculation zone and reattachment point."
+      },
+      highlight: "TODO", // TODO : résultat chiffré, ex. longueur de recollement { fr: "x_r / h = …", en: "x_r / h = …" }
+      tags: ["CFD"],
+      banner: "images/backward-facing-step/cover.jpg",
+      cover: "images/backward-facing-step/cover.jpg",
+      model: "",
+      specs: [
+        { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet de groupe, ESILV", en: "Group project, ESILV" } },
+        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe
+        { label: { fr: "Outils", en: "Tools" }, value: "Ansys Meshing · Ansys Fluent" },
+        { label: { fr: "Régimes", en: "Regimes" }, value: { fr: "Laminaire, puis turbulent", en: "Laminar, then turbulent" } },
+        { label: "Reynolds", value: "TODO" }, // TODO : nombre(s) de Reynolds simulés
+        { label: { fr: "Turbulence", en: "Turbulence" }, value: "TODO" }, // TODO : modèle (k-ω SST, k-ε…)
+        { label: { fr: "Maillage", en: "Mesh" }, value: "TODO" }, // TODO : type et nombre de mailles
+        { label: { fr: "Recollement", en: "Reattachment" }, value: "TODO" } // TODO : x_r / h
+      ],
+      sections: [
+        { title: { fr: "Le cas d'étude", en: "The test case" }, body: {
+          fr: "La marche descendante est un cas de référence de la mécanique des fluides numérique. L'écoulement décolle au coin de la marche, forme une zone de recirculation, puis se recolle à la paroi plus loin en aval. La position de ce point de recollement est sensible au maillage et au modèle, ce qui en fait un bon cas pour apprendre à mener et à critiquer une simulation.",
+          en: "The backward-facing step is a reference case in computational fluid dynamics. The flow separates at the step corner, forms a recirculation zone, then reattaches to the wall further downstream. The reattachment point position is sensitive to the mesh and the model, which makes it a good case for learning to run and critique a simulation."
+        }},
+        { title: { fr: "Maillage", en: "Meshing" }, body: {
+          fr: "Maillage du domaine sous Ansys Meshing (TODO : type de mailles, nombre de mailles, zones raffinées).",
+          en: "Domain meshed in Ansys Meshing (TODO: element type, cell count, refined regions)."
+        }},
+        { title: { fr: "Mise en données sous Fluent", en: "Fluent set-up" }, body: {
+          fr: "- Calcul en régime laminaire, puis en régime turbulent (TODO : nombres de Reynolds et modèle de turbulence)\n- Conditions aux limites d'entrée, de sortie et de paroi (TODO : à préciser)",
+          en: "- Laminar run, then turbulent run (TODO: Reynolds numbers and turbulence model)\n- Inlet, outlet and wall boundary conditions (TODO: to specify)"
+        }},
+        { title: { fr: "Analyse", en: "Analysis" }, body: {
+          fr: "Pour chaque régime : champ de vitesse, lignes de courant dans la zone de recirculation et position du point de recollement (TODO : longueurs de recollement obtenues et comparaison éventuelle avec la littérature).",
+          en: "For each regime: velocity field, streamlines in the recirculation zone and reattachment point position (TODO: reattachment lengths obtained and any comparison with the literature)."
+        }}
+      ],
+      gallery: [
+        { src: "images/backward-facing-step/cover.jpg", caption: { fr: "Écoulement derrière la marche", en: "Flow past the step" } },
+        { src: "images/backward-facing-step/mesh.jpg", caption: { fr: "Maillage du domaine", en: "Domain mesh" } },
+        { src: "images/backward-facing-step/velocity.jpg", caption: { fr: "Champ de vitesse", en: "Velocity field" } },
+        { src: "images/backward-facing-step/recirculation.jpg", caption: { fr: "Zone de recirculation et point de recollement", en: "Recirculation zone and reattachment point" } }
+      ]
     }
   ]
 };

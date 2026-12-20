@@ -21,6 +21,8 @@
       "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "Tous",
       "card.model": "Modèle 3D",
+      "badge.academic": "Projet académique · ESILV",
+      "badge.group": "projet de groupe",
       "contact.lead": "Une question sur un projet, une offre de stage ? Écrivez-moi, je réponds rapidement.",
       "contact.email": "Email",
       "contact.cvLabel": "CV",
@@ -59,6 +61,8 @@
       "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "All",
       "card.model": "3D model",
+      "badge.academic": "Academic project · ESILV",
+      "badge.group": "group project",
       "contact.lead": "A question about a project or an internship offer? Drop me a line, I reply quickly.",
       "contact.email": "Email",
       "contact.cvLabel": "Resume",
@@ -96,11 +100,13 @@
   let lang = readLang();
 
   // Un texte peut être une simple chaîne ou un objet { fr, en }.
+  // Les mentions « (TODO : …) » et les valeurs "TODO" de content.js ne sont jamais affichées.
   function tr(value) {
     if (value == null) return "";
-    if (typeof value === "string") return value;
-    return value[lang] || value.fr || value.en || "";
+    const s = typeof value === "string" ? value : (value[lang] || value.fr || value.en || "");
+    return /^\s*TODO\b/.test(s) ? "" : s.replace(/\s*\(TODO\b[^)]*\)/g, "");
   }
+  function isTodo(value) { return !tr(value).trim(); }
   function ui(key) { return (UI[lang] && UI[lang][key]) || key; }
 
   function get(path) {
@@ -116,7 +122,7 @@
     return tr(text).trim().split(/\n\s*\n/).map(block => {
       const lines = block.split("\n");
       if (lines.every(l => l.trim().startsWith("- "))) {
-        return "<ul>" + lines.map(l => "<li>" + esc(l.trim().slice(2)) + "</li>").join("") + "</ul>";
+        return "<ul>" + lines.filter(l => l.trim().length > 2).map(l => "<li>" + esc(l.trim().slice(2)) + "</li>").join("") + "</ul>";
       }
       return "<p>" + esc(block).replace(/\n/g, "<br>") + "</p>";
     }).join("");
@@ -191,6 +197,7 @@
           </div>
           <div class="card-body">
             <div class="card-meta"><span>P-${esc(p.number || "")}</span><span>${esc(p.year || "")}</span></div>
+            ${p.type === "academic" ? `<p class="kind-badge mono">${ui("badge.academic")} · ${ui("badge.group")}</p>` : ""}
             <h3>${esc(tr(p.title))}</h3>
             <p>${esc(tr(p.summary))}</p>
             <div class="tags">${tagsOf(p).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
@@ -297,7 +304,7 @@
   });
 
   // Exposé pour project.js
-  window.Portfolio = { tr, ui, esc, richText, placeholderSVG, findModel, formatSize, get lang() { return lang; } };
+  window.Portfolio = { tr, isTodo, ui, esc, richText, placeholderSVG, findModel, formatSize, get lang() { return lang; } };
 
   render();
 })();
