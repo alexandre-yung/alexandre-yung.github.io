@@ -102,7 +102,7 @@ async function loadModel() {
   overlay.hidden = false;
   renderViewerChrome();
   try {
-    const { mountViewer } = await import("./viewer.js?v=20261221a");
+    const { mountViewer } = await import("./viewer.js?v=20261221b");
     viewer = await mountViewer(el, model.url, state => { viewerState = state; }, { up: project.modelUp });
     overlay.hidden = true;
     document.getElementById("viewer-tools").hidden = false;
