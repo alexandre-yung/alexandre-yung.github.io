@@ -24,15 +24,15 @@ export async function mountViewer(container, url, onStatus = () => {}, options =
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.1;
 
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100000);
 
-  // Éclairage studio neutre
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd9dcd8, 1.4));
-  const key = new THREE.DirectionalLight(0xffffff, 2.0);
-  const fill = new THREE.DirectionalLight(0xffffff, 0.7);
-  const rim = new THREE.DirectionalLight(0xffffff, 0.6);
+  // Éclairage pour fond sombre : clé franche, contre-jour pour détacher la silhouette
+  scene.add(new THREE.HemisphereLight(0xf2f4f7, 0x1a1d21, 1.15));
+  const key = new THREE.DirectionalLight(0xffffff, 2.4);
+  const fill = new THREE.DirectionalLight(0xdfe6ee, 0.75);
+  const rim = new THREE.DirectionalLight(0xffffff, 1.3);
   scene.add(key, fill, rim);
 
   onStatus("downloading");
@@ -55,9 +55,10 @@ export async function mountViewer(container, url, onStatus = () => {}, options =
   scene.add(model);
 
   const radius = Math.max(size.x, size.y, size.z) * 0.5 || 1;
-  const grid = new THREE.GridHelper(radius * 6, 30, 0xb7d3ee, 0xdbe8f5);
+  // Grille au sol discrète
+  const grid = new THREE.GridHelper(radius * 6, 30, 0x4a525c, 0x2c3138);
   grid.material.transparent = true;
-  grid.material.opacity = 0.7;
+  grid.material.opacity = 0.55;
   scene.add(grid);
 
   key.position.set(radius * 3, radius * 5, radius * 4);
@@ -112,7 +113,7 @@ export async function mountViewer(container, url, onStatus = () => {}, options =
         if (!o.isMesh) return;
         const line = new THREE.LineSegments(
           new THREE.EdgesGeometry(o.geometry, 30),
-          new THREE.LineBasicMaterial({ color: 0x2a2f38, transparent: true, opacity: 0.55 })
+          new THREE.LineBasicMaterial({ color: 0x0d0f11, transparent: true, opacity: 0.7 })
         );
         line.applyMatrix4(o.matrixWorld);
         edges.add(line);

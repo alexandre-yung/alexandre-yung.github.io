@@ -15,16 +15,17 @@ window.PORTFOLIO = {
   profile: {
     name: "Alexandre Yung",
     title: {
-      fr: "Élève-ingénieur en mécanique numérique · Conception mécanique & calcul de structures",
-      en: "Computational mechanics engineering student · Mechanical design & structural analysis"
+      fr: "Élève-ingénieur en mécanique numérique (ESILV) · Conception mécanique & calcul de structures",
+      en: "Computational mechanics engineering student (ESILV) · Mechanical design & structural analysis"
     },
     lookingFor: {
       fr: "Recherche un stage de fin d'études de 6 mois · dès février 2027",
       en: "Seeking a 6-month final-year internship · from February 2027"
     },
+    // 2 phrases maximum ; le titre ci-dessus porte déjà « élève-ingénieur en mécanique numérique (ESILV) »
     pitch: {
-      fr: "Élève-ingénieur en mécanique numérique (ESILV), Directeur Technique Formula Student (30 étudiants). Stage de 5 mois en bureau d'études chez South Racing (Dakar, W2RC) : conception, simulation et production de plus de 45 pièces selon la réglementation FIA. J'y ai construit un socle complet : conception sous SolidWorks, calcul de structures par éléments finis, simulation CFD, rétro-ingénierie et management d'équipe. Je veux maintenant mettre ces compétences au service de la défense, de l'aéronautique et du spatial.",
-      en: "Computational mechanics engineering student (ESILV) and Formula Student Technical Director (30 students). 5-month design office internship at South Racing (Dakar, W2RC): design, simulation and production of 45+ parts to FIA regulations. There I built a well-rounded skill set: SolidWorks design, finite element structural analysis, CFD simulation, reverse engineering and team management. I now want to put these skills to work in the defence, aerospace and space industries."
+      fr: "Directeur Technique Formula Student (30 étudiants), j'ai passé 5 mois en bureau d'études chez South Racing (Dakar, W2RC) à concevoir, simuler et produire plus de 45 pièces selon la réglementation FIA, avec un socle complet : conception SolidWorks, calcul de structures par éléments finis, simulation CFD, rétro-ingénierie et management d'équipe. Je veux maintenant mettre ces compétences au service de la défense, de l'aéronautique et du spatial.",
+      en: "As Formula Student Technical Director (30 students) and after 5 months in South Racing's design office (Dakar, W2RC) designing, simulating and producing 45+ parts to FIA regulations, I have built a well-rounded skill set: SolidWorks design, finite element structural analysis, CFD simulation, reverse engineering and team management. I now want to put these skills to work in the defence, aerospace and space industries."
     },
     email: "alexandre.yung@edu.devinci.fr",
     linkedin: "https://www.linkedin.com/in/alexandre-yung",
@@ -33,6 +34,13 @@ window.PORTFOLIO = {
     phoneCountry: "33",
     cv: "cv/CV_Alexandre_YUNG.pdf",
     photo: "images/profile.jpg",
+    // Cartouche façon plan, sous la photo
+    titleBlock: [
+      { label: { fr: "Nom", en: "Name" }, value: "Alexandre Yung" },
+      { label: { fr: "Rôle", en: "Role" }, value: { fr: "Conception & calcul", en: "Design & analysis" } },
+      { label: { fr: "Rév.", en: "Rev." }, value: "E" },
+      { label: "Date", value: { fr: "Déc. 2026", en: "Dec 2026" } }
+    ],
     // Chiffres clés affichés sous l'introduction
     stats: [
       { value: "45+", label: { fr: "pièces conçues aux normes FIA", en: "parts designed to FIA rules" } },
@@ -195,6 +203,15 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
     ]}
   ],
 
+  // Filtres de la section Projets (une seule ligne) : un projet apparaît s'il porte ce tag
+  filters: ["SolidWorks", "FEA", "CFD", { fr: "Rétro-ingénierie", en: "Reverse engineering" }, { fr: "Impression 3D", en: "3D printing" }, "GD&T", { fr: "Calcul", en: "Analysis" }],
+
+  // Groupes de projets, dans l'ordre d'affichage
+  projectGroups: [
+    { type: "industry", title: { fr: "Industrie · South Racing", en: "Industry · South Racing" } },
+    { type: "academic", title: { fr: "Académique · ESILV", en: "Academic · ESILV" } }
+  ],
+
   projects: [
     {
       id: "crash-box",
@@ -207,6 +224,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Refonte d'une pièce de sécurité à absorption d'énergie après rupture en rallye : −38 % de masse (avant soudure), validée par éléments finis et en service en course.",
         en: "Redesign of an energy-absorbing safety part after it failed in a rally: −38% mass (before welding), FEA-validated and now racing."
       },
+      highlight: { fr: "−38 % masse (avant soudure)", en: "−38% mass (before welding)" },
       tags: ["SolidWorks", "FEA", "GD&T"],
       banner: "images/crash-box/cover.jpg",
       cover: "images/crash-box/cover.jpg",
@@ -262,6 +280,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Rétro-ingénierie du carter de pompe à eau du moteur Maverick R pour faire passer la sortie d'eau de verticale à latérale, puis du raccord Dash 16 associé, fabriqué par le partenaire d'usinage de l'équipe pour deux fois moins cher.",
         en: "Reverse engineering of the Maverick R engine water pump housing to move the coolant outlet from vertical to side-exiting, then of the matching Dash 16 fitting, machined by the team's CNC partner for half the price."
       },
+      highlight: { fr: "×2 moins cher (raccord)", en: "2× cheaper (fitting)" },
       tags: ["SolidWorks", { fr: "Rétro-ingénierie", en: "Reverse engineering" }, { fr: "Réduction de coût", en: "Cost reduction" }],
       banner: "images/water-pump-housing/cover.jpg",
       bannerStyle: "light",
@@ -309,6 +328,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Rétro-ingénierie complète de la ligne d'échappement du T3 : 5 tubes cintrés, flexible, silencieux et supports, transformés en CAO prête pour la production.",
         en: "Full reverse engineering of the T3 exhaust line: 5 bent tubes, flex section, silencer and mounts, turned into production-ready CAD."
       },
+      highlight: { fr: "5 tubes cintrés relevés et modélisés", en: "5 bent tubes surveyed and modelled" },
       tags: ["SolidWorks", { fr: "Rétro-ingénierie", en: "Reverse engineering" }],
       banner: "images/t3-exhaust/cover.jpg",
       cover: "images/t3-exhaust/cover.jpg",
@@ -350,6 +370,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Simulation de mécanique des fluides sous Ansys Fluent du conduit d'admission du T3 : trois géométries comparées, puis un modèle recalé sur des mesures de banc pour décider si une nouvelle pièce valait l'effort.",
         en: "Ansys Fluent CFD study of the T3 intake duct: three geometries compared, then a model calibrated on bench measurements to decide whether a new part was worth it."
       },
+      highlight: { fr: "≈ 67 Pa de perte de charge", en: "≈ 67 Pa pressure drop" },
       tags: ["CFD", "SolidWorks"],
       banner: "images/air-intake-pipe/banner.jpg",
       cover: "images/air-intake-pipe/cover.jpg",
@@ -404,6 +425,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Outil de mesure en 3 pièces imprimé en FDM pour détecter la déformation radiale des jantes, mis au point par itérations de tolérances et utilisé en atelier.",
         en: "3-piece FDM-printed gauge that detects radial rim deformation, refined through tolerance iterations and used in the workshop."
       },
+      highlight: { fr: "3 pièces FDM · en service", en: "3 FDM parts · in use" },
       tags: ["SolidWorks", { fr: "Impression 3D", en: "3D printing" }, { fr: "Tolérancement", en: "Tolerancing" }],
       banner: "images/rim-check-tool/cover.jpg",
       cover: "images/rim-check-tool/cover.jpg",
@@ -444,6 +466,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Racleur qui évacue les cailloux coincés dans la jante avant qu'ils n'abîment le porte-moyeu et l'étrier. Conçu en partant d'une page blanche : benchmark, deux versions, un ensemble de 7 pièces adapté à trois types de jantes.",
         en: "Scraper that clears rocks trapped inside the rim before they damage the upright and caliper. Designed from a blank page: benchmark, two versions, a 7-part assembly adapted to three rim types."
       },
+      highlight: { fr: "7 pièces · 3 jantes couvertes", en: "7 parts · 3 rim types" },
       tags: ["SolidWorks", "Benchmark"],
       banner: "images/rim-scraper/cad-wheel.jpg",
       bannerStyle: "light",

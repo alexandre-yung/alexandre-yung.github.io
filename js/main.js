@@ -1,4 +1,4 @@
-/* Rendu commun : langue, profil, page d'accueil.
+/* Rendu commun : langue, profil, page d'accueil, menu mobile.
    Le contenu (textes, projets) se modifie dans js/content.js, pas ici. */
 
 (function () {
@@ -12,38 +12,45 @@
       "nav.contact": "Contact",
       "nav.experience": "Parcours",
       "nav.beyond": "Engagement",
+      "a11y.skip": "Aller au contenu",
+      "a11y.menu": "Ouvrir le menu",
+      "a11y.menuClose": "Fermer le menu",
+      "a11y.nav": "Navigation principale",
+      "a11y.lang": "Switch to English",
       "experience.education": "Formation",
       "beyond.title": "Au-delà de l'ingénierie",
       "beyond.lead": "Ce qui m'anime en dehors du bureau d'études : l'engagement associatif, l'endurance et la musique.",
       "hero.seeProjects": "Voir les projets",
       "hero.cv": "Télécharger le CV",
-      "hero.chipA": "Directeur Technique · Formula Student",
-      "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "Tous",
+      "filters.label": "Filtrer les projets",
       "card.model": "Modèle 3D",
+      "card.open": "Voir le projet",
       "badge.academic": "Projet académique · ESILV",
       "badge.group": "projet de groupe",
       "contact.lead": "Une question sur un projet, une offre de stage ? Écrivez-moi, je réponds rapidement.",
       "contact.email": "Email",
-      "contact.cvLabel": "CV",
-      "footer.made": "Modèles CAO SolidWorks · rendu three.js",
       "contact.phone": "Téléphone",
+      "contact.cvLabel": "CV",
+      "contact.copy": "Copier",
+      "contact.copied": "Copié dans le presse-papiers : {v}",
+      "footer.made": "Modèles CAO SolidWorks · rendu three.js",
       "project.back": "Tous les projets",
       "project.specs": "Fiche technique",
       "project.gallery": "Galerie",
       "project.prev": "Projet précédent",
       "project.next": "Projet suivant",
       "project.notFound": "Projet introuvable.",
+      "project.sheet": "Folio",
       "viewer.load": "Afficher le modèle 3D",
       "viewer.loading": "Chargement du modèle…",
-            "viewer.error": "Impossible de charger le modèle 3D.",
-      "viewer.none": "Modèle 3D bientôt disponible",
       "viewer.reset": "Recentrer la vue",
       "viewer.edges": "Afficher les arêtes",
       "viewer.rotate": "Rotation automatique",
       "viewer.fullscreen": "Plein écran",
       "viewer.controls": "Clic gauche : tourner · Clic droit : déplacer · Molette : zoomer",
-      "viewer.size": "Fichier de {size}"
+      "viewer.label": "Modèle 3D interactif (maillage allégé)",
+      "lightbox.close": "Fermer"
     },
     en: {
       "nav.projects": "Projects",
@@ -52,50 +59,61 @@
       "nav.contact": "Contact",
       "nav.experience": "Experience",
       "nav.beyond": "Beyond work",
+      "a11y.skip": "Skip to content",
+      "a11y.menu": "Open menu",
+      "a11y.menuClose": "Close menu",
+      "a11y.nav": "Main navigation",
+      "a11y.lang": "Passer en français",
       "experience.education": "Education",
       "beyond.title": "Beyond engineering",
       "beyond.lead": "What drives me outside the design office: volunteering, endurance sport and music.",
       "hero.seeProjects": "View projects",
       "hero.cv": "Download resume",
-      "hero.chipA": "Technical Director · Formula Student",
-      "hero.chipB": "SolidWorks · FEA · CFD",
       "filters.all": "All",
+      "filters.label": "Filter projects",
       "card.model": "3D model",
+      "card.open": "View project",
       "badge.academic": "Academic project · ESILV",
       "badge.group": "group project",
       "contact.lead": "A question about a project or an internship offer? Drop me a line, I reply quickly.",
       "contact.email": "Email",
-      "contact.cvLabel": "Resume",
-      "footer.made": "CAD models in SolidWorks · rendered with three.js",
       "contact.phone": "Phone",
+      "contact.cvLabel": "Resume",
+      "contact.copy": "Copy",
+      "contact.copied": "Copied to clipboard: {v}",
+      "footer.made": "CAD models in SolidWorks · rendered with three.js",
       "project.back": "All projects",
       "project.specs": "Specifications",
       "project.gallery": "Gallery",
       "project.prev": "Previous project",
       "project.next": "Next project",
       "project.notFound": "Project not found.",
+      "project.sheet": "Sheet",
       "viewer.load": "Show 3D model",
       "viewer.loading": "Loading model…",
-            "viewer.error": "Could not load the 3D model.",
-      "viewer.none": "3D model coming soon",
       "viewer.reset": "Reset view",
       "viewer.edges": "Show edges",
       "viewer.rotate": "Auto-rotate",
       "viewer.fullscreen": "Fullscreen",
       "viewer.controls": "Left click: rotate · Right click: pan · Scroll: zoom",
-      "viewer.size": "{size} file"
+      "viewer.label": "Interactive 3D model (lightweight mesh)",
+      "lightbox.close": "Close"
     }
   };
 
+  /* ---------- Langue ----------
+     ?lang= prioritaire, puis choix mémorisé, puis langue du navigateur (FR si français, EN sinon). */
   function readLang() {
     const fromUrl = new URLSearchParams(location.search).get("lang");
-    if (fromUrl === "fr" || fromUrl === "en") return fromUrl;
+    if (fromUrl === "fr" || fromUrl === "en") { store(fromUrl); return fromUrl; }
     try {
       const saved = localStorage.getItem("lang");
       if (saved === "fr" || saved === "en") return saved;
     } catch (e) { /* stockage indisponible */ }
-    return (navigator.language || "fr").toLowerCase().startsWith("fr") ? "fr" : "en";
+    const nav = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    return nav.toLowerCase().startsWith("fr") ? "fr" : "en";
   }
+  function store(l) { try { localStorage.setItem("lang", l); } catch (e) { /* ignoré */ } }
 
   let lang = readLang();
 
@@ -128,22 +146,21 @@
     }).join("");
   }
 
-  // Modèle 3D : uniquement le .glb déclaré dans content.js (champ model). Aucune détection réseau,
-  // donc aucune requête vers un fichier absent.
+  // Modèle 3D : uniquement le .glb déclaré dans content.js (champ model). Aucune détection réseau.
   function findModel(p) {
-    return Promise.resolve(p.model ? { url: p.model, bytes: 0 } : null);
+    return Promise.resolve(p.model ? { url: p.model } : null);
   }
-  function formatSize(bytes) {
-    if (!bytes) return "";
-    const mb = bytes / 1048576;
-    return mb >= 1 ? mb.toFixed(mb >= 10 ? 0 : 1).replace(".", lang === "fr" ? "," : ".") + (lang === "fr" ? " Mo" : " MB")
-                   : Math.round(bytes / 1024) + (lang === "fr" ? " ko" : " KB");
+
+  // Image avec repli : WebP si disponible (champ webp: true sur le projet ou image .webp à côté), sinon JPG
+  function picture(src, alt, attrs = "") {
+    const webp = src.replace(/\.(jpe?g|png)$/i, ".webp");
+    const img = `<img src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
+    return (window.WEBP_READY || []).includes(src) ? `<picture><source srcset="${esc(webp)}" type="image/webp">${img}</picture>` : img;
   }
 
   function placeholderSVG() {
-    return '<div class="placeholder"><svg viewBox="0 0 100 70"><rect x="10" y="20" width="80" height="34" rx="2"/>' +
-      '<circle cx="28" cy="37" r="9"/><circle cx="72" cy="37" r="9"/><path d="M10 12h80M10 9v6M90 9v6M50 20v-8"/>' +
-      '<circle cx="28" cy="37" r="2.5"/><circle cx="72" cy="37" r="2.5"/></svg></div>';
+    return '<div class="placeholder"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="10" y="20" width="80" height="34" rx="2"/>' +
+      '<circle cx="28" cy="37" r="9"/><circle cx="72" cy="37" r="9"/><path d="M10 12h80M10 9v6M90 9v6M50 20v-8"/></svg></div>';
   }
 
   function applyCommon() {
@@ -157,7 +174,8 @@
     }
 
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = ui(el.dataset.i18n); });
-    document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = ui(el.dataset.i18nTitle); });
+    document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = ui(el.dataset.i18nTitle); el.setAttribute("aria-label", ui(el.dataset.i18nTitle)); });
+    document.querySelectorAll("[data-i18n-aria]").forEach(el => { el.setAttribute("aria-label", ui(el.dataset.i18nAria)); });
     document.querySelectorAll("[data-bind]").forEach(el => { el.textContent = tr(get(el.dataset.bind)); });
     document.querySelectorAll("[data-href]").forEach(el => {
       const href = tr(get(el.dataset.href));
@@ -165,68 +183,82 @@
     });
     document.querySelectorAll("[data-show]").forEach(el => { el.hidden = !tr(get(el.dataset.show)); });
     document.querySelectorAll("[data-src]").forEach(el => { const v = tr(get(el.dataset.src)); if (v) { el.src = v; el.alt = tr(p.name); } });
-    document.querySelectorAll(".lang-toggle").forEach(btn => { btn.textContent = lang === "fr" ? "EN" : "FR"; });
+    document.querySelectorAll(".lang-toggle").forEach(btn => {
+      btn.textContent = lang === "fr" ? "EN" : "FR";
+      btn.setAttribute("aria-label", ui("a11y.lang"));
+      btn.lang = lang === "fr" ? "en" : "fr";
+    });
     const year = document.getElementById("year");
     if (year) year.textContent = new Date().getFullYear();
+    syncMenuLabel();
   }
 
   /* ---------- Page d'accueil ---------- */
   let activeTag = null;
 
-  function renderHome() {
-    const grid = document.getElementById("project-grid");
-    if (!grid) return;
-    document.title = tr(DATA.profile.name) + " — Portfolio";
-
-    const tagsOf = p => (p.tags || []).map(tr);
-    const allTags = [...new Set(DATA.projects.flatMap(tagsOf))];
-    const filters = document.getElementById("filters");
-    filters.innerHTML = allTags.length > 1
-      ? [`<button class="chip${activeTag ? "" : " active"}" data-tag="">${ui("filters.all")}</button>`]
-          .concat(allTags.map(t => `<button class="chip${t === activeTag ? " active" : ""}" data-tag="${esc(t)}">${esc(t)}</button>`)).join("")
-      : "";
-
+  function card(p) {
     const q = lang === "fr" ? "" : "&lang=en";
-    grid.innerHTML = DATA.projects
-      .filter(p => !activeTag || tagsOf(p).includes(activeTag))
-      .map(p => `
-        <a class="card" data-id="${esc(p.id)}" href="project.html?id=${encodeURIComponent(p.id)}${q}">
-          <div class="card-media">
-            ${p.cover ? `<img src="${esc(p.cover)}" alt="${esc(tr(p.title))}" loading="lazy">` : placeholderSVG()}
-            <span class="card-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
-          </div>
-          <div class="card-body">
-            <div class="card-meta"><span>P-${esc(p.number || "")}</span><span>${esc(p.year || "")}</span></div>
-            ${p.type === "academic" ? `<p class="kind-badge mono">${ui("badge.academic")} · ${ui("badge.group")}</p>` : ""}
-            <h3>${esc(tr(p.title))}</h3>
-            <p>${esc(tr(p.summary))}</p>
-            <div class="tags">${tagsOf(p).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-          </div>
-        </a>`).join("");
+    const tags = (p.tags || []).map(tr);
+    const hl = tr(p.highlight);
+    return `
+      <a class="card reveal" data-id="${esc(p.id)}" href="project.html?id=${encodeURIComponent(p.id)}${q}">
+        <div class="card-media crop">
+          ${p.cover ? picture(p.cover, tr(p.title), 'loading="lazy" decoding="async" width="800" height="500"') : placeholderSVG()}
+          ${p.model ? `<span class="badge3d mono">${ui("card.model")}</span>` : ""}
+        </div>
+        <div class="card-body">
+          <div class="card-meta mono"><span class="pnum">P-${esc(p.number || "")}</span><span>${esc(p.year || "")}</span></div>
+          ${p.type === "academic" ? `<p class="kind-badge mono">${ui("badge.academic")} · ${ui("badge.group")}</p>` : ""}
+          <h3>${esc(tr(p.title))}</h3>
+          ${hl ? `<p class="highlight mono">${esc(hl)}</p>` : ""}
+          <p class="card-summary">${esc(tr(p.summary))}</p>
+          <div class="tags">${tags.map(t => `<span class="tag mono">${esc(t)}</span>`).join("")}</div>
+        </div>
+      </a>`;
+  }
 
-    // Badge "Modèle 3D" sur les cartes dont le fichier existe
-    DATA.projects.forEach(p => findModel(p).then(m => {
-      const media = m && grid.querySelector(`.card[data-id="${p.id}"] .card-media`);
-      if (media && !media.querySelector(".badge3d")) media.insertAdjacentHTML("beforeend", `<span class="badge3d">${ui("card.model")}</span>`);
-    }));
+  function renderHome() {
+    const groupsEl = document.getElementById("project-groups");
+    if (!groupsEl) return;
+    document.title = tr(DATA.profile.name) + (lang === "fr" ? " — Portfolio conception mécanique & calcul de structures" : " — Mechanical design & structural analysis portfolio");
 
+    // Données clés (hero) et cartouche
     const stats = document.getElementById("hero-stats");
     if (stats) stats.innerHTML = (DATA.profile.stats || [])
-      .map(st => `<div><dt>${esc(tr(st.value))}</dt><dd>${esc(tr(st.label))}</dd></div>`).join("");
+      .map(st => `<div><dt class="mono">${esc(tr(st.value))}</dt><dd>${esc(tr(st.label))}</dd></div>`).join("");
+    const tb = document.getElementById("title-block");
+    if (tb) tb.innerHTML = (DATA.profile.titleBlock || [])
+      .map(r => `<div><dt>${esc(tr(r.label))}</dt><dd>${esc(tr(r.value))}</dd></div>`).join("");
+
+    // Filtres : liste courte définie dans content.js, une seule ligne
+    const filterTags = (DATA.filters || []).map(tr);
+    const tagsOf = p => (p.tags || []).map(tr);
+    document.getElementById("filters").innerHTML = [`<button class="chip mono" type="button" aria-pressed="${!activeTag}" data-tag="">${ui("filters.all")}</button>`]
+      .concat(filterTags.map(t => `<button class="chip mono" type="button" aria-pressed="${t === activeTag}" data-tag="${esc(t)}">${esc(t)}</button>`)).join("");
+
+    const visible = DATA.projects.filter(p => !activeTag || tagsOf(p).includes(activeTag));
+    groupsEl.innerHTML = (DATA.projectGroups || [{ type: "industry" }]).map(g => {
+      const list = visible.filter(p => (p.type || "industry") === g.type);
+      if (!list.length) return "";
+      return `<div class="project-group" data-count="${list.length}">
+        ${g.title ? `<h3 class="sub-head mono">${esc(tr(g.title))}</h3>` : ""}
+        <div class="grid grid-${g.type}">${list.map(card).join("")}</div>
+      </div>`;
+    }).join("");
 
     renderExperience();
 
     document.getElementById("about-text").innerHTML = richText(DATA.about.text);
     document.getElementById("facts").innerHTML = (DATA.about.facts || [])
-      .map(f => `<div><dt>${esc(tr(f.label))}</dt><dd>${esc(tr(f.value))}</dd></div>`).join("");
+      .map(f => `<div><dt class="mono">${esc(tr(f.label))}</dt><dd>${esc(tr(f.value))}</dd></div>`).join("");
 
     document.getElementById("skills").innerHTML = DATA.skills.map(g => `
-      <div class="skill-group">
-        <h3>${esc(tr(g.group))}</h3>
-        <ul>${g.items.map(s => `
-          <li><span>${esc(tr(s.name))}</span>${s.level ? `<span class="skill-level" title="${s.level}/5">${[1, 2, 3, 4, 5].map(i => `<i class="${i <= s.level ? "on" : ""}"></i>`).join("")}</span>` : ""}</li>`).join("")}
-        </ul>
+      <div class="skill-group reveal">
+        <h3 class="mono">${esc(tr(g.group))}</h3>
+        <ul>${g.items.map(s => `<li>${esc(tr(s.name))}</li>`).join("")}</ul>
       </div>`).join("");
+
+    observeReveal();
   }
 
   const ICONS = {
@@ -237,17 +269,17 @@
   };
 
   function tagList(tags) {
-    return (tags || []).length ? `<div class="tags">${tags.map(t => `<span class="tag">${esc(tr(t))}</span>`).join("")}</div>` : "";
+    return (tags || []).length ? `<div class="tags">${tags.map(t => `<span class="tag mono">${esc(tr(t))}</span>`).join("")}</div>` : "";
   }
 
   function renderExperience() {
     const exp = document.getElementById("experience");
     if (exp) exp.innerHTML = (DATA.experience || []).map(e => `
-      <article class="exp">
+      <article class="exp reveal">
         <div class="exp-meta mono"><span>${esc(tr(e.period))}</span><span>${esc(tr(e.place))}</span></div>
         <div class="exp-body">
           <div class="exp-head">
-            ${e.logo ? `<img class="org-logo" src="${esc(e.logo)}" alt="${esc(tr(e.org))}" loading="lazy">` : ""}
+            ${e.logo ? `<img class="org-logo" src="${esc(e.logo)}" alt="${esc(tr(e.org))}" width="56" height="56" loading="lazy" decoding="async">` : ""}
             <div>
               <h3>${esc(tr(e.org))}</h3>
               <p class="exp-role">${esc(tr(e.role))}</p>
@@ -264,8 +296,8 @@
 
     const edu = document.getElementById("education");
     if (edu) edu.innerHTML = (DATA.education || []).map(ed => `
-      <div class="edu">
-        ${ed.logo ? `<img class="org-logo org-logo-sm" src="${esc(ed.logo)}" alt="${esc(tr(ed.school))}" loading="lazy">` : ""}
+      <div class="edu reveal">
+        ${ed.logo ? `<img class="org-logo org-logo-sm" src="${esc(ed.logo)}" alt="${esc(tr(ed.school))}" width="44" height="44" loading="lazy" decoding="async">` : ""}
         <span class="edu-period mono">${esc(tr(ed.period))}</span>
         <strong>${esc(tr(ed.degree))}</strong>
         <span class="edu-school">${esc(tr(ed.school))}</span>
@@ -274,13 +306,55 @@
 
     const bey = document.getElementById("beyond");
     if (bey) bey.innerHTML = (DATA.beyond || []).map(b => `
-      <article class="beyond-card">
-        ${b.logo ? `<img class="org-logo beyond-logo" src="${esc(b.logo)}" alt="${esc(tr(b.title))}" loading="lazy">`
-                 : `<span class="beyond-icon"><svg viewBox="0 0 24 24">${ICONS[b.icon] || ""}</svg></span>`}
+      <article class="beyond-card reveal">
+        ${b.logo ? `<img class="org-logo beyond-logo" src="${esc(b.logo)}" alt="${esc(tr(b.title))}" width="46" height="46" loading="lazy" decoding="async">`
+                 : `<span class="beyond-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${ICONS[b.icon] || ""}</svg></span>`}
         <h3>${esc(tr(b.title))}</h3>
         <p class="beyond-sub mono">${esc(tr(b.sub))}</p>
         <p>${esc(tr(b.text))}</p>
       </article>`).join("");
+  }
+
+  /* ---------- Apparition légère au défilement (désactivée si prefers-reduced-motion) ---------- */
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let io = null;
+  function observeReveal() {
+    const items = document.querySelectorAll(".reveal:not(.in)");
+    if (reduceMotion || !("IntersectionObserver" in window)) { items.forEach(el => el.classList.add("in")); return; }
+    document.documentElement.classList.add("js-reveal");
+    if (!io) io = new IntersectionObserver(entries => entries.forEach(en => {
+      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    items.forEach(el => io.observe(el));
+  }
+
+  /* ---------- Menu mobile ---------- */
+  const menuBtn = document.querySelector(".menu-toggle");
+  const nav = document.getElementById("site-nav");
+  function menuOpen() { return menuBtn && menuBtn.getAttribute("aria-expanded") === "true"; }
+  function syncMenuLabel() { if (menuBtn) menuBtn.setAttribute("aria-label", ui(menuOpen() ? "a11y.menuClose" : "a11y.menu")); }
+  function setMenu(open, { focus = true } = {}) {
+    if (!menuBtn) return;
+    menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("menu-open", open);
+    syncMenuLabel();
+    if (open && focus) { const first = nav.querySelector("a, button"); if (first) first.focus(); }
+    if (!open && focus) menuBtn.focus();
+  }
+  if (menuBtn) {
+    menuBtn.addEventListener("click", () => setMenu(!menuOpen()));
+    nav.addEventListener("click", e => { if (e.target.closest("a") && menuOpen()) setMenu(false, { focus: false }); });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && menuOpen()) { setMenu(false); return; }
+      // Garde le focus dans le menu ouvert
+      if (e.key === "Tab" && menuOpen()) {
+        const f = [menuBtn, ...nav.querySelectorAll("a, button")];
+        const i = f.indexOf(document.activeElement);
+        if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    window.matchMedia("(min-width: 901px)").addEventListener("change", m => { if (m.matches && menuOpen()) setMenu(false, { focus: false }); });
   }
 
   function render() {
@@ -291,20 +365,34 @@
 
   document.addEventListener("click", e => {
     const chip = e.target.closest(".chip");
-    if (chip) { activeTag = chip.dataset.tag || null; renderHome(); return; }
+    if (chip) { activeTag = chip.dataset.tag || null; renderHome(); document.querySelector(`.chip[data-tag="${CSS.escape(chip.dataset.tag)}"]`).focus(); return; }
+
+    const copy = e.target.closest(".copy-btn");
+    if (copy) {
+      const v = tr(get(copy.dataset.copy));
+      const done = () => {
+        const s = document.getElementById("copy-status");
+        if (s) s.textContent = ui("contact.copied").replace("{v}", v);
+        copy.classList.add("done");
+        setTimeout(() => copy.classList.remove("done"), 1500);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).then(done, () => {});
+      return;
+    }
+
     if (e.target.closest(".lang-toggle")) {
       activeTag = null;
       lang = lang === "fr" ? "en" : "fr";
-      try { localStorage.setItem("lang", lang); } catch (err) { /* ignoré */ }
+      store(lang);
       const url = new URL(location.href);
-      if (lang === "en") url.searchParams.set("lang", "en"); else url.searchParams.delete("lang");
+      url.searchParams.set("lang", lang);
       history.replaceState(null, "", url);
       render();
     }
   });
 
   // Exposé pour project.js
-  window.Portfolio = { tr, isTodo, ui, esc, richText, placeholderSVG, findModel, formatSize, get lang() { return lang; } };
+  window.Portfolio = { tr, isTodo, ui, esc, richText, picture, placeholderSVG, findModel, observeReveal, get lang() { return lang; } };
 
   render();
 })();

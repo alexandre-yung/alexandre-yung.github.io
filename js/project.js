@@ -1,6 +1,6 @@
 /* Page projet : textes, fiche technique, galerie, visualiseur 3D. */
 
-const { tr, isTodo, ui, esc, richText } = window.Portfolio;
+const { tr, isTodo, ui, esc, richText, picture } = window.Portfolio;
 const DATA = window.PORTFOLIO;
 
 const id = new URLSearchParams(location.search).get("id");
@@ -29,18 +29,29 @@ function render() {
     (project.type === "academic" ? ` <span class="kind-badge">${ui("badge.academic")} · ${ui("badge.group")}</span>` : "");
   document.getElementById("p-title").textContent = tr(project.title);
   document.getElementById("p-summary").textContent = tr(project.summary);
-  document.getElementById("p-tags").innerHTML = (project.tags || []).map(t => `<span class="tag">${esc(tr(t))}</span>`).join("");
+  const hl = document.getElementById("p-highlight");
+  hl.textContent = tr(project.highlight);
+  hl.hidden = !hl.textContent;
+  document.getElementById("p-tags").innerHTML = (project.tags || []).map(t => `<span class="tag mono">${esc(tr(t))}</span>`).join("");
 
   document.getElementById("p-sections").innerHTML = (project.sections || [])
-    .map(s => `<section><h2>${esc(tr(s.title))}</h2>${richText(s.body)}</section>`).join("");
+    .map((s, i) => `<section><h2><span class="sec-num">${String(i + 1).padStart(2, "0")}</span>${esc(tr(s.title))}</h2>${richText(s.body)}</section>`).join("");
 
   document.getElementById("p-specs").innerHTML = (project.specs || []).filter(s => !isTodo(s.value))
     .map(s => `<div><dt>${esc(tr(s.label))}</dt><dd>${esc(tr(s.value))}</dd></div>`).join("");
+  // Cartouche façon plan sous la fiche technique
+  const fr = window.Portfolio.lang === "fr";
+  document.getElementById("p-spec-block").innerHTML = [
+    [fr ? "Nom" : "Name", tr(project.title)],
+    [fr ? "N°" : "No.", "P-" + (project.number || "")],
+    [fr ? "Rév." : "Rev.", project.rev || "A"],
+    ["Date", project.year || ""]
+  ].map(([k, v]) => `<div><span>${esc(k)}</span><b title="${esc(v)}">${esc(v)}</b></div>`).join("");
 
   const gallery = project.gallery || [];
   document.getElementById("gallery-block").hidden = !gallery.length;
   document.getElementById("p-gallery").innerHTML = gallery
-    .map((g, i) => `<figure data-i="${i}"><img src="${esc(g.src)}" alt="${esc(tr(g.caption))}" loading="lazy">${g.caption ? `<figcaption>${esc(tr(g.caption))}</figcaption>` : ""}</figure>`).join("");
+    .map((g, i) => `<figure><button type="button" data-i="${i}"><span class="frame crop">${picture(g.src, tr(g.caption) || tr(project.title), 'loading="lazy" decoding="async" width="800" height="600"')}</span></button>${g.caption ? `<figcaption>${esc(tr(g.caption))}</figcaption>` : ""}</figure>`).join("");
 
   const prev = DATA.projects[index - 1], next = DATA.projects[index + 1];
   document.getElementById("p-nav").innerHTML =
@@ -121,24 +132,42 @@ document.addEventListener("click", e => {
   if (tool && viewer) {
     const a = tool.dataset.action;
     if (a === "reset") viewer.resetView();
-    if (a === "edges") tool.classList.toggle("active", viewer.toggleEdges());
-    if (a === "rotate") tool.classList.toggle("active", viewer.toggleRotate());
+    if (a === "edges") { const on = viewer.toggleEdges(); tool.classList.toggle("active", on); tool.setAttribute("aria-pressed", String(on)); }
+    if (a === "rotate") { const on = viewer.toggleRotate(); tool.classList.toggle("active", on); tool.setAttribute("aria-pressed", String(on)); }
     if (a === "fullscreen") viewer.fullscreen();
     return;
   }
 
-  const fig = e.target.closest(".gallery figure");
-  if (fig) {
-    const g = project.gallery[+fig.dataset.i];
-    const lb = document.getElementById("lightbox");
-    lb.querySelector("img").src = g.src;
-    lb.querySelector(".lightbox-caption").textContent = tr(g.caption);
-    lb.hidden = false;
-    return;
-  }
-  if (e.target.closest(".lightbox")) document.getElementById("lightbox").hidden = true;
+  const fig = e.target.closest(".gallery button");
+  if (fig) { openLightbox(+fig.dataset.i, fig); return; }
+  if (e.target.closest(".lightbox-close") || e.target.id === "lightbox") closeLightbox();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape") document.getElementById("lightbox").hidden = true; });
+
+// Visionneuse d'images : focus sur « Fermer », Échap pour quitter, retour du focus sur la vignette
+let lbOpener = null;
+function openLightbox(i, opener) {
+  const g = project.gallery[i];
+  const lb = document.getElementById("lightbox");
+  lb.querySelector("img").src = g.src;
+  lb.querySelector("img").alt = tr(g.caption) || tr(project.title);
+  lb.querySelector(".lightbox-caption").textContent = tr(g.caption);
+  lb.setAttribute("aria-label", tr(g.caption) || tr(project.title));
+  lb.hidden = false;
+  lbOpener = opener;
+  lb.querySelector(".lightbox-close").focus();
+}
+function closeLightbox() {
+  const lb = document.getElementById("lightbox");
+  if (lb.hidden) return;
+  lb.hidden = true;
+  if (lbOpener) lbOpener.focus();
+}
+document.addEventListener("keydown", e => {
+  const lb = document.getElementById("lightbox");
+  if (lb.hidden) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "Tab") { e.preventDefault(); lb.querySelector(".lightbox-close").focus(); }
+});
 
 // Pas de menu "Enregistrer sous" sur le modèle 3D (affichage seulement)
 document.getElementById("viewer").addEventListener("contextmenu", e => e.preventDefault());
