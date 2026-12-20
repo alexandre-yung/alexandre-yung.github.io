@@ -193,6 +193,39 @@
     syncMenuLabel();
   }
 
+  /* ---------- Balises de tête selon la langue (description, canonical, hreflang, Open Graph) ---------- */
+  const SITE = "https://alexandre-yung.github.io/";
+  const HOME_META = {
+    fr: "Portfolio d'Alexandre Yung, élève-ingénieur en mécanique numérique (ESILV) : conception SolidWorks, calcul de structures par éléments finis, CFD. Recherche un stage de fin d'études de 6 mois dès février 2027.",
+    en: "Portfolio of Alexandre Yung, computational mechanics engineering student (ESILV): SolidWorks design, finite element structural analysis, CFD. Seeking a 6-month final-year internship from February 2027."
+  };
+  function setMeta(attr, key, content) {
+    let el = document.head.querySelector(`meta[${attr}="${key}"]`);
+    if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
+    el.setAttribute("content", content);
+  }
+  function setLink(selector, rel, href, extra = {}) {
+    let el = document.head.querySelector(selector);
+    if (!el) { el = document.createElement("link"); el.rel = rel; Object.entries(extra).forEach(([k, v]) => el.setAttribute(k, v)); document.head.appendChild(el); }
+    el.href = href;
+  }
+  // path : page sans paramètre de langue, ex. "" ou "project.html?id=crash-box"
+  function setHead({ title, desc, path = "", image }) {
+    const withLang = l => SITE + path + (path.includes("?") ? "&" : "?") + "lang=" + l;
+    document.title = title;
+    setMeta("name", "description", desc);
+    setLink('link[rel="canonical"]', "canonical", withLang(lang));
+    setLink('link[hreflang="fr"]', "alternate", withLang("fr"), { hreflang: "fr" });
+    setLink('link[hreflang="en"]', "alternate", withLang("en"), { hreflang: "en" });
+    setLink('link[hreflang="x-default"]', "alternate", SITE + path, { hreflang: "x-default" });
+    setMeta("property", "og:title", title);
+    setMeta("property", "og:description", desc);
+    setMeta("property", "og:url", withLang(lang));
+    setMeta("property", "og:locale", lang === "fr" ? "fr_FR" : "en_GB");
+    setMeta("property", "og:locale:alternate", lang === "fr" ? "en_GB" : "fr_FR");
+    if (image) setMeta("property", "og:image", new URL(image, SITE).href);
+  }
+
   /* ---------- Page d'accueil ---------- */
   let activeTag = null;
 
@@ -220,7 +253,10 @@
   function renderHome() {
     const groupsEl = document.getElementById("project-groups");
     if (!groupsEl) return;
-    document.title = tr(DATA.profile.name) + (lang === "fr" ? " — Portfolio conception mécanique & calcul de structures" : " — Mechanical design & structural analysis portfolio");
+    setHead({
+      title: tr(DATA.profile.name) + (lang === "fr" ? " — Portfolio conception mécanique & calcul de structures" : " — Mechanical design & structural analysis portfolio"),
+      desc: HOME_META[lang]
+    });
 
     // Données clés (hero) et cartouche
     const stats = document.getElementById("hero-stats");
@@ -392,7 +428,7 @@
   });
 
   // Exposé pour project.js
-  window.Portfolio = { tr, isTodo, ui, esc, richText, picture, placeholderSVG, findModel, observeReveal, get lang() { return lang; } };
+  window.Portfolio = { tr, isTodo, ui, esc, setHead, richText, picture, placeholderSVG, findModel, observeReveal, get lang() { return lang; } };
 
   render();
 })();

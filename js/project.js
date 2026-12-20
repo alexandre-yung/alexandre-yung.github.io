@@ -17,7 +17,12 @@ function render() {
     return;
   }
   const q = window.Portfolio.lang === "fr" ? "" : "&lang=en";
-  document.title = tr(project.title) + " — " + tr(DATA.profile.name);
+  window.Portfolio.setHead({
+    title: tr(project.title) + " — " + tr(DATA.profile.name),
+    desc: tr(project.summary),
+    path: "project.html?id=" + encodeURIComponent(project.id),
+    image: project.cover
+  });
 
   const banner = project.banner || project.cover;
   const bannerEl = document.getElementById("p-banner");
