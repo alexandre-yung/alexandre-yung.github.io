@@ -1,6 +1,6 @@
 /* Page projet : textes, fiche technique, galerie, visualiseur 3D. */
 
-const { tr, isTodo, ui, esc, richText, picture } = window.Portfolio;
+const { tr, isTodo, ui, esc, richText, picture, cssImage } = window.Portfolio;
 const DATA = window.PORTFOLIO;
 
 const id = new URLSearchParams(location.search).get("id");
@@ -27,7 +27,7 @@ function render() {
   const banner = project.banner || project.cover;
   const bannerEl = document.getElementById("p-banner");
   // URL absolue : dans une variable CSS, un chemin relatif serait résolu depuis css/
-  bannerEl.style.setProperty("--banner", banner ? `url("${new URL(banner, location.href).href}")` : "none");
+  bannerEl.style.setProperty("--banner", banner ? cssImage(banner) : "none");
   bannerEl.style.backgroundPosition = project.bannerPosition || "";
   bannerEl.classList.toggle("banner-light", project.bannerStyle === "light");
   document.getElementById("p-num").innerHTML = esc(`P-${project.number || ""} · ${project.year || ""}${project.context ? " · " + tr(project.context) : ""}`) +
@@ -85,10 +85,10 @@ function renderViewerChrome() {
     document.getElementById("viewer-overlay").hidden = true;
     document.getElementById("viewer-tools").hidden = true;
     document.getElementById("load-model").hidden = true;
-    poster.innerHTML = cover ? `<img src="${esc(cover)}" alt="${esc(tr(project.title))}" width="800" height="600">` : "";
+    poster.innerHTML = cover ? picture(cover, tr(project.title), 'width="800" height="600" decoding="async"', "(max-width: 900px) 100vw, 400px") : "";
     return;
   }
-  if (cover) { poster.style.backgroundImage = `url("${cover}")`; poster.classList.add("has-image"); }
+  if (cover) { poster.style.backgroundImage = cssImage(cover); poster.classList.add("has-image"); }
   document.getElementById("load-model").textContent = ui("viewer.load");
   document.getElementById("viewer-status").textContent = ui("viewer.loading");
 }
@@ -179,4 +179,5 @@ document.getElementById("viewer").addEventListener("contextmenu", e => e.prevent
 
 document.addEventListener("langchange", render);
 render();
+document.documentElement.classList.remove("is-rendering");
 detectModel();

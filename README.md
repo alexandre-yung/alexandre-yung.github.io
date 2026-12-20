@@ -29,16 +29,17 @@ portfolio/
 
 ## Ajouter des images
 
-1. Crée un dossier par projet, par exemple `images/crash-box/`.
-2. Dans `js/content.js` :
-   ```js
-   cover: "images/crash-box/cover.jpg",   // image de la carte sur la page d'accueil
-   gallery: [
-     { src: "images/crash-box/fea.png",  caption: { fr: "Contraintes de Von Mises", en: "Von Mises stress" } },
-     { src: "images/crash-box/plan.png", caption: { fr: "Mise en plan", en: "Drawing" } }
-   ]
+1. Dépose l'image en JPG (1600 px de large maximum) dans `images/<id-du-projet>/`, puis renseigne-la dans `js/content.js` (`cover`, `banner`, `gallery`).
+2. Génère les versions WebP (le site les sert en priorité, le JPG reste en secours) :
+   ```bash
+   python3 tools/make_webp.py
    ```
-   Format conseillé : JPG ou PNG, 1600 px de large maximum. Pour la couverture, un rendu SolidWorks sur fond blanc s'accorde bien au style du site.
+   Le script met à jour `js/webp.js`. Une image absente de cette liste s'affiche simplement en JPG.
+3. **Projets académiques** : les images de `images/fracture-mechanics/` et `images/backward-facing-step/` sont des visuels provisoires (« IMAGE À FOURNIR »). Remplace-les en gardant les mêmes noms, retire le dossier de la liste `PENDING` dans `tools/make_webp.py`, puis relance le script.
+
+## Chiffres à compléter (TODO)
+
+Dans `js/content.js`, les valeurs `"TODO"` et les mentions `(TODO : …)` ne sont **jamais affichées** sur le site : la ligne correspondante est masquée. Remplace-les par les vrais chiffres pour qu'elles apparaissent.
 
 ## Modifier les textes
 

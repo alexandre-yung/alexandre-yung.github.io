@@ -151,11 +151,23 @@
     return Promise.resolve(p.model ? { url: p.model } : null);
   }
 
-  // Image avec repli : WebP si disponible (champ webp: true sur le projet ou image .webp à côté), sinon JPG
-  function picture(src, alt, attrs = "") {
-    const webp = src.replace(/\.(jpe?g|png)$/i, ".webp");
-    const img = `<img src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
-    return (window.WEBP_READY || []).includes(src) ? `<picture><source srcset="${esc(webp)}" type="image/webp">${img}</picture>` : img;
+  // Image avec repli : WebP (800 / 1600 px) si tools/make_webp.py l'a généré (liste js/webp.js), sinon JPG seul
+  const WEBP = new Set(window.WEBP_READY || []);
+  // Un seul <img> : WebP via srcset ; si le navigateur ne lit pas le WebP, repli automatique sur le JPG.
+  // (Un <picture> inséré par innerHTML ferait télécharger les deux formats.)
+  function picture(src, alt, attrs = "", sizes = "(max-width: 720px) 100vw, 400px") {
+    if (!WEBP.has(src)) return `<img src="${esc(src)}" alt="${esc(alt)}" ${attrs}>`;
+    const b = esc(src.replace(/\.(jpe?g|png)$/i, ""));
+    return `<img src="${b}-800.webp" srcset="${b}-800.webp 800w, ${b}.webp 1600w" sizes="${sizes}" alt="${esc(alt)}" ${attrs}` +
+      ` data-fallback="${esc(src)}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=this.dataset.fallback">`;
+  }
+  // Valeur CSS d'arrière-plan : WebP via image-set si le navigateur le gère, sinon JPG
+  function cssImage(src) {
+    const abs = u => new URL(u, location.href).href;
+    const jpg = `url("${abs(src)}")`;
+    if (!WEBP.has(src)) return jpg;
+    const set = `image-set(url("${abs(src.replace(/\.(jpe?g|png)$/i, ".webp"))}") type("image/webp"), ${jpg} type("image/jpeg"))`;
+    return window.CSS && CSS.supports("background-image", set) ? set : jpg;
   }
 
   function placeholderSVG() {
@@ -236,7 +248,7 @@
     return `
       <a class="card reveal" data-id="${esc(p.id)}" href="project.html?id=${encodeURIComponent(p.id)}${q}">
         <div class="card-media crop">
-          ${p.cover ? picture(p.cover, tr(p.title), 'loading="lazy" decoding="async" width="800" height="500"') : placeholderSVG()}
+          ${p.cover ? picture(p.cover, tr(p.title), 'loading="lazy" decoding="async" width="800" height="500"', "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 380px") : placeholderSVG()}
           ${p.model ? `<span class="badge3d mono">${ui("card.model")}</span>` : ""}
         </div>
         <div class="card-body">
@@ -397,6 +409,8 @@
     applyCommon();
     renderHome();
     document.dispatchEvent(new CustomEvent("langchange", { detail: { lang } }));
+    // La page projet retire elle-même ce drapeau une fois son contenu rendu
+    if (!document.body.classList.contains("project-page")) document.documentElement.classList.remove("is-rendering");
   }
 
   document.addEventListener("click", e => {
@@ -428,7 +442,7 @@
   });
 
   // Exposé pour project.js
-  window.Portfolio = { tr, isTodo, ui, esc, setHead, richText, picture, placeholderSVG, findModel, observeReveal, get lang() { return lang; } };
+  window.Portfolio = { tr, isTodo, ui, esc, setHead, richText, picture, cssImage, placeholderSVG, findModel, observeReveal, get lang() { return lang; } };
 
   render();
 })();
