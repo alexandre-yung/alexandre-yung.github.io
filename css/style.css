@@ -358,7 +358,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; font-weight:
   position: absolute; top: 24px; bottom: 24px; right: 28px; width: 38%;
   background: #f3f4f5 var(--banner) center / contain no-repeat; border: 1px solid var(--line-strong);
 }
-.project-banner.banner-light h1, .project-banner.banner-light .project-summary { max-width: 54%; }
+.project-banner.banner-light h1, .project-banner.banner-light .project-summary, .project-banner.banner-light .project-num { max-width: 54%; }
 .banner-plate { display: none; }
 .banner-light .banner-plate { display: block; }
 
@@ -490,7 +490,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; font-weight:
   .exp-meta { flex-direction: row; flex-wrap: wrap; gap: 4px 14px; }
   .project-banner { margin: 16px 16px 0; }
   .project-banner.banner-light .banner-plate { inset: 0; width: auto; border: 0; opacity: 0.12; background-size: cover; }
-  .project-banner.banner-light h1, .project-banner.banner-light .project-summary { max-width: none; }
+  .project-banner.banner-light h1, .project-banner.banner-light .project-summary, .project-banner.banner-light .project-num { max-width: none; }
 }
 @media (max-width: 720px) {
   .education { grid-template-columns: 1fr; }

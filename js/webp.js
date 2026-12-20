@@ -13,6 +13,7 @@ window.WEBP_READY = [
 "images/crash-box/fea-v1.jpg",
 "images/crash-box/fea-v2.jpg",
 "images/crash-box/v2-70deg.jpg",
+"images/fracture-mechanics/cover.jpg",
 "images/profile.jpg",
 "images/rim-check-tool/cover.jpg",
 "images/rim-check-tool/drawing.jpg",

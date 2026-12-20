@@ -525,6 +525,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       highlight: "TODO", // TODO : résultat chiffré à mettre en avant sur la carte, ex. { fr: "Kc = … ", en: "Kc = …" }
       tags: [{ fr: "Calcul", en: "Analysis" }, "FEA", "MATLAB"],
       banner: "images/fracture-mechanics/cover.jpg",
+      bannerStyle: "light",
       cover: "images/fracture-mechanics/cover.jpg",
       model: "",
       specs: [
@@ -555,10 +556,11 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         }}
       ],
       gallery: [
-        { src: "images/fracture-mechanics/cover.jpg", caption: { fr: "Réseau de fusibles fissuré", en: "Cracked fuse network" } },
-        { src: "images/fracture-mechanics/kc-vs-xtip.jpg", caption: { fr: "Facteur d'intensité de contraintes en fonction de la position de la pointe", en: "Stress intensity factor versus crack tip position" } },
-        { src: "images/fracture-mechanics/fit-vs-sim.jpg", caption: { fr: "Champ de déplacement : ajusté (Williams) et simulé", en: "Displacement field: fitted (Williams) and simulated" } },
-        { src: "images/fracture-mechanics/crack.jpg", caption: { fr: "Propagation de la fissure", en: "Crack growth" } }
+        { src: "images/fracture-mechanics/cover.jpg", caption: { fr: "Champ de déplacement ajusté (Williams) en fin de propagation", en: "Fitted displacement field (Williams) at the end of crack growth" } },
+        // TODO : remets ces lignes (retire les //) quand les images sont déposées dans images/fracture-mechanics/
+        // { src: "images/fracture-mechanics/kc-vs-xtip.jpg", caption: { fr: "Facteur d'intensité de contraintes en fonction de la position de la pointe", en: "Stress intensity factor versus crack tip position" } },
+        // { src: "images/fracture-mechanics/fit-vs-sim.jpg", caption: { fr: "Champ de déplacement : ajusté (Williams) et simulé", en: "Displacement field: fitted (Williams) and simulated" } },
+        // { src: "images/fracture-mechanics/crack.jpg", caption: { fr: "Propagation de la fissure", en: "Crack growth" } },
         // TODO (optionnel) : film de la propagation, ex. images/fracture-mechanics/crack.mp4
       ]
     },

@@ -12,7 +12,7 @@ os.chdir(ROOT)
 
 # Dossiers dont les images sont encore des visuels provisoires : pas de WebP tant qu'ils ne sont pas remplacés.
 # Retire un dossier de cette liste une fois tes vraies images déposées, puis relance le script.
-PENDING = {"images/fracture-mechanics", "images/backward-facing-step"}
+PENDING = {"images/backward-facing-step"}
 SKIP = {"images/og-cover.jpg"}
 
 ready = []
