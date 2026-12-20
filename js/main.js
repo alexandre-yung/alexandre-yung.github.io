@@ -24,7 +24,8 @@
       "contact.lead": "Une question sur un projet, une offre de stage ? Écrivez-moi, je réponds rapidement.",
       "contact.email": "Email",
       "contact.cvLabel": "CV",
-      "footer.made": "Conçu sous SolidWorks · visualisation three.js",
+      "footer.made": "Modèles CAO SolidWorks · rendu three.js",
+      "contact.phone": "Téléphone",
       "project.back": "Tous les projets",
       "project.specs": "Fiche technique",
       "project.gallery": "Galerie",
@@ -61,7 +62,8 @@
       "contact.lead": "A question about a project or an internship offer? Drop me a line, I reply quickly.",
       "contact.email": "Email",
       "contact.cvLabel": "Resume",
-      "footer.made": "Designed in SolidWorks · rendered with three.js",
+      "footer.made": "CAD models in SolidWorks · rendered with three.js",
+      "contact.phone": "Phone",
       "project.back": "All projects",
       "project.specs": "Specifications",
       "project.gallery": "Gallery",
@@ -143,6 +145,10 @@
     const p = DATA.profile;
     p.emailHref = p.email ? "mailto:" + p.email : "";
     p.linkedinLabel = (p.linkedin || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+    if (p.phoneParts) {
+      p.phoneLabel = "+" + p.phoneCountry + " " + p.phoneParts.join(" ");
+      p.phoneHref = "tel:+" + p.phoneCountry + p.phoneParts.join("");
+    }
 
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = ui(el.dataset.i18n); });
     document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = ui(el.dataset.i18nTitle); });

@@ -23,11 +23,14 @@ window.PORTFOLIO = {
       en: "Seeking a 6-month final-year internship · from February 2027"
     },
     pitch: {
-      fr: "Élève-ingénieur en mécanique numérique (ESILV), Directeur Technique Formula Student (30 étudiants). Stage de 5 mois en bureau d'études chez South Racing (Dakar, W2RC) : conception, simulation et production de plus de 45 pièces selon la réglementation FIA. J'y ai construit un socle complet : conception sous SolidWorks, calcul de structures par éléments finis, simulation CFD, rétro-ingénierie et management d'équipe. Je veux maintenant mettre ces compétences au service de la défense et de l'aéronautique.",
-      en: "Computational mechanics engineering student (ESILV) and Formula Student Technical Director (30 students). 5-month design office internship at South Racing (Dakar, W2RC): design, simulation and production of 45+ parts to FIA regulations. There I built a well-rounded skill set: SolidWorks design, finite element structural analysis, CFD simulation, reverse engineering and team management. I now want to put these skills to work in the defence and aerospace industries."
+      fr: "Élève-ingénieur en mécanique numérique (ESILV), Directeur Technique Formula Student (30 étudiants). Stage de 5 mois en bureau d'études chez South Racing (Dakar, W2RC) : conception, simulation et production de plus de 45 pièces selon la réglementation FIA. J'y ai construit un socle complet : conception sous SolidWorks, calcul de structures par éléments finis, simulation CFD, rétro-ingénierie et management d'équipe. Je veux maintenant mettre ces compétences au service de la défense, de l'aéronautique et du spatial.",
+      en: "Computational mechanics engineering student (ESILV) and Formula Student Technical Director (30 students). 5-month design office internship at South Racing (Dakar, W2RC): design, simulation and production of 45+ parts to FIA regulations. There I built a well-rounded skill set: SolidWorks design, finite element structural analysis, CFD simulation, reverse engineering and team management. I now want to put these skills to work in the defence, aerospace and space industries."
     },
     email: "alexandre.yung@edu.devinci.fr",
     linkedin: "https://www.linkedin.com/in/alexandre-yung",
+    // Téléphone découpé : il n'apparaît en clair ni dans le HTML ni dans ce fichier (anti-scraping)
+    phoneParts: ["7", "66", "11", "40", "44"],
+    phoneCountry: "33",
     cv: "cv/CV_Alexandre_YUNG.pdf",
     photo: "images/profile.jpg",
     // Chiffres clés affichés sous l'introduction
@@ -47,14 +50,14 @@ De avril à août 2026, j'ai été stagiaire ingénieur bureau d'études chez So
 
 En parallèle, je suis Directeur Technique de l'équipe Formula Student Vinci Eco Drive : 30 étudiants en liaison au sol et aérodynamique, des décisions d'architecture et un planning à tenir.
 
-Je recherche un stage de fin d'études de 6 mois à partir de février 2027, en conception mécanique et calcul de structures, dans la défense ou l'aéronautique.`,
+Je recherche un stage de fin d'études de 6 mois à partir de février 2027, en conception mécanique et calcul de structures, dans la défense, l'aéronautique et le spatial.`,
       en: `I'm an engineering student at ESILV (Paris) in a Master's in Modelling & Computational Mechanics. What I enjoy is the full life of a part: reading the spec and the regulations, designing it in SolidWorks, sizing and simulating it, producing the drawings, and seeing it validated on the vehicle.
 
 From April to August 2026 I was a design office engineering intern at South Racing in Lisbon, on the Can-Am T3/T4 programme racing the Dakar and the W2RC. I ran 2 to 4 projects in parallel, from an FEA-validated crash box redesign to full reverse engineering of exhaust lines, working entirely in English.
 
 I'm also Technical Director of the Vinci Eco Drive Formula Student team: 30 students across suspension and aerodynamics, architecture decisions and a schedule to hold.
 
-I'm looking for a 6-month final-year internship starting February 2027, in mechanical design and structural analysis, in the defence or aerospace sector.`
+I'm looking for a 6-month final-year internship starting February 2027, in mechanical design and structural analysis, in the defence, aerospace and space sectors.`
     },
     facts: [
       { label: { fr: "Formation", en: "Education" }, value: { fr: "ESILV · Master Modélisation & Mécanique Numérique (2024–2027)", en: "ESILV · MSc Modelling & Computational Mechanics (2024–2027)" } },
@@ -105,12 +108,12 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       bullets: [
         { fr: "Conception sous SolidWorks et production de pièces structurelles, mécaniques et aérodynamiques, aujourd'hui en service sur le championnat du monde FIA W2RC.",
           en: "SolidWorks design and production of structural, mechanical and aerodynamic parts, now in service in the FIA W2RC world championship." },
-        { fr: "Optimisation structurelle : masse de la crash box réduite de 38 % grâce au calcul analytique et à la simulation par éléments finis.",
-          en: "Structural optimisation: crash box mass cut by 38% through analytical sizing and finite element simulation." },
+        { fr: "Optimisation structurelle : masse de la crash box réduite de 38 % (avant soudure) grâce au calcul analytique et à la simulation par éléments finis.",
+          en: "Structural optimisation: crash box mass cut by 38% (before welding) through analytical sizing and finite element simulation." },
         { fr: "Rétro-ingénierie et R&D : ligne d'échappement, carter de pompe à eau, protections de jantes, spoilers, entrées d'air, conduit d'admission et outillages d'atelier imprimés en 3D.",
           en: "Reverse engineering and R&D: exhaust line, water pump housing, rim protection, spoilers, air intakes, intake duct and 3D-printed workshop tooling." },
-        { fr: "Données et gestion : traitement de 69 problèmes techniques (Python), analyse du règlement FIA, livrables tenus dans les délais du calendrier de course, 100 % en anglais.",
-          en: "Data and management: processing of 69 technical issues (Python), FIA regulation analysis, deliverables met under race-calendar deadlines, entirely in English." }
+        { fr: "Données et gestion : suivi de 69 problèmes techniques, analyse du règlement FIA, livrables tenus dans les délais du calendrier de course, 100 % en anglais.",
+          en: "Data and management: tracking of 69 technical issues, FIA regulation analysis, deliverables met under race-calendar deadlines, entirely in English." }
       ],
       tags: ["SolidWorks", "FEA", "CFD", { fr: "Rétro-ingénierie", en: "Reverse engineering" }, { fr: "Règlement FIA", en: "FIA regulations" }]
     },
@@ -201,8 +204,8 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       context: "South Racing · Can-Am T3/T4",
       title: { fr: "Crash box avant (V2)", en: "Front crash box (V2)" },
       summary: {
-        fr: "Refonte d'une pièce de sécurité à absorption d'énergie après rupture en rallye : −38 % de masse, validée par éléments finis et en service en course.",
-        en: "Redesign of an energy-absorbing safety part after it failed in a rally: 38% lighter, FEA-validated and now racing."
+        fr: "Refonte d'une pièce de sécurité à absorption d'énergie après rupture en rallye : −38 % de masse (avant soudure), validée par éléments finis et en service en course.",
+        en: "Redesign of an energy-absorbing safety part after it failed in a rally: −38% mass (before welding), FEA-validated and now racing."
       },
       tags: ["SolidWorks", "FEA", "GD&T"],
       banner: "images/crash-box/cover.jpg",
@@ -210,10 +213,10 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       model: "models/crash-box.glb",
       specs: [
         { label: { fr: "Rôle", en: "Role" }, value: { fr: "Calcul, conception, mise en plan", en: "Analysis, design, drawings" } },
-        { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks Simulation · Abaqus" },
+        { label: { fr: "Outils", en: "Tools" }, value: "SolidWorks Simulation" },
         { label: { fr: "Matériau", en: "Material" }, value: { fr: "Acier DOMEX", en: "DOMEX steel" } },
         { label: { fr: "Cas de charge", en: "Load case" }, value: { fr: "8 000 N", en: "8,000 N" } },
-        { label: { fr: "Masse", en: "Mass" }, value: { fr: "5,28 → 3,27 kg (−38 %)", en: "5.28 → 3.27 kg (−38%)" } },
+        { label: { fr: "Masse", en: "Mass" }, value: { fr: "5,28 → 3,27 kg (−38 % avant soudure)", en: "5.28 → 3.27 kg (−38% before welding)" } },
         { label: { fr: "Ensemble", en: "Assembly" }, value: { fr: "Platine, 2 flancs, 2 renforts", en: "Plate, 2 sides, 2 reinforcements" } },
         { label: { fr: "Statut", en: "Status" }, value: { fr: "En production · Rallye du Maroc", en: "In production · Rallye du Maroc" } }
       ],
@@ -235,8 +238,8 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
           en: "After receiving the V2 prototype, three adjustments:\n\n- 2.5 mm offset to centre the flange\n- Angle changed from 90° to 70°, inner section removed\n- Holes added for the T4 chassis, so one part fits both vehicles"
         }},
         { title: { fr: "Résultat", en: "Outcome" }, body: {
-          fr: "L'ensemble passe de 5,28 kg (pièce standard soudée) à 3,27 kg avant soudure, soit −38 % (3,40 kg une fois soudé). Les plans cotés en GD&T ont été lancés en production en acier DOMEX. La pièce roule sur un véhicule client au Rallye du Maroc.",
-          en: "The assembly went from 5.28 kg (standard welded part) to 3.27 kg before welding, a 38% reduction (3.40 kg once welded). The GD&T drawings were released to production in DOMEX steel. The part is racing on a customer car at the Rallye du Maroc."
+          fr: "L'ensemble passe de 5,28 kg (pièce standard soudée) à 3,27 kg, soit −38 % de masse (avant soudure ; 3,40 kg une fois soudé). Les plans cotés en GD&T ont été lancés en production en acier DOMEX. La pièce roule sur un véhicule client au Rallye du Maroc.",
+          en: "The assembly went from 5.28 kg (standard welded part) to 3.27 kg, i.e. −38% mass (before welding; 3.40 kg once welded). The GD&T drawings were released to production in DOMEX steel. The part is racing on a customer car at the Rallye du Maroc."
         }}
       ],
       gallery: [
