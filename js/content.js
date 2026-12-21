@@ -522,7 +522,7 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Simulation sous MATLAB de la propagation d'une fissure dans un réseau 2D de fusibles en nid d'abeille (48 × 96), puis identification du facteur d'intensité de contraintes par développement de Williams et calcul de la ténacité Kc.",
         en: "MATLAB simulation of crack growth in a 2D honeycomb fuse network (48 × 96), followed by identification of the stress intensity factor through the Williams expansion and calculation of the toughness Kc."
       },
-      highlight: "TODO", // TODO : résultat chiffré à mettre en avant sur la carte, ex. { fr: "Kc = … ", en: "Kc = …" }
+      highlight: { fr: "Kc ≈ 1,13 · variation < 0,3 % sur 20 pas", en: "Kc ≈ 1.13 · < 0.3% variation over 20 steps" },
       tags: [{ fr: "Calcul", en: "Analysis" }, "FEA", "MATLAB"],
       banner: "images/fracture-mechanics/cover.jpg",
       bannerStyle: "light",
@@ -530,12 +530,14 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       model: "",
       specs: [
         { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet de groupe, ESILV", en: "Group project, ESILV" } },
-        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe
+        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe (seule ligne encore masquée)
         { label: { fr: "Outils", en: "Tools" }, value: "MATLAB" },
         { label: { fr: "Réseau", en: "Lattice" }, value: { fr: "Nid d'abeille 2D, 48 × 96", en: "2D honeycomb, 48 × 96" } },
         { label: { fr: "Chargement", en: "Loading" }, value: { fr: "Type CT (compact tension)", en: "CT type (compact tension)" } },
         { label: { fr: "Mode", en: "Mode" }, value: { fr: "Mode III (antiplan)", en: "Mode III (antiplane)" } },
-        { label: { fr: "Ténacité", en: "Toughness" }, value: "TODO" } // TODO : valeur de Kc et unité
+        { label: { fr: "Propagation", en: "Crack growth" }, value: { fr: "20 pas, pointe de x = −16,45 à +16,45", en: "20 steps, tip from x = −16.45 to +16.45" } },
+        { label: { fr: "Ténacité", en: "Toughness" }, value: { fr: "Kc ≈ 1,129 (unités du réseau)", en: "Kc ≈ 1.129 (lattice units)" } },
+        { label: { fr: "Pointe corrigée", en: "Corrected tip" }, value: { fr: "Kc ≈ 1,138 · singularité ≈ 0,37 en arrière", en: "Kc ≈ 1.138 · singularity ≈ 0.37 behind" } }
       ],
       sections: [
         { title: { fr: "L'objectif", en: "The goal" }, body: {
@@ -543,25 +545,28 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
           en: "Study the fracture of a brittle material with a discrete model: a fuse network, in which each link breaks once it exceeds a threshold. The crack then grows link by link, and the simulation can be compared with linear elastic fracture mechanics theory."
         }},
         { title: { fr: "Le modèle", en: "The model" }, body: {
-          fr: "- Réseau 2D en nid d'abeille de 48 × 96\n- Chargement de type CT (compact tension), à partir d'une entaille initiale\n- Problème scalaire, analogue au mode III (cisaillement antiplan)\n- Implémentation sous MATLAB (TODO : critère de rupture des liens et pilotage du chargement)",
-          en: "- 2D honeycomb lattice, 48 × 96\n- CT-type (compact tension) loading, starting from an initial notch\n- Scalar problem, analogous to mode III (antiplane shear)\n- Implemented in MATLAB (TODO: link failure criterion and load control)"
+          fr: "- Réseau 2D en nid d'abeille de 48 × 96, implémenté sous MATLAB\n- Chargement de type CT (compact tension), à partir d'une entaille initiale\n- Problème scalaire, analogue au mode III (cisaillement antiplan) : le champ inconnu est le déplacement hors plan u(x, y)\n- Propagation suivie sur 20 pas, la pointe de fissure avançant de x = −16,45 à x = +16,45",
+          en: "- 2D honeycomb lattice, 48 × 96, implemented in MATLAB\n- CT-type (compact tension) loading, starting from an initial notch\n- Scalar problem, analogous to mode III (antiplane shear): the unknown field is the out-of-plane displacement u(x, y)\n- Crack growth followed over 20 steps, with the tip moving from x = −16.45 to x = +16.45"
         }},
         { title: { fr: "Identification du facteur d'intensité de contraintes", en: "Identifying the stress intensity factor" }, body: {
-          fr: "Le champ de déplacement autour de la pointe de fissure est ajusté sur le développement asymptotique de Williams en mode III. Le terme principal de ce développement donne le facteur d'intensité de contraintes. En le suivant au fil de la propagation, en fonction de la position de la pointe de fissure, on en déduit la ténacité Kc.\n\nPour valider l'identification, le champ de déplacement reconstruit à partir de l'ajustement est comparé au champ simulé.",
-          en: "The displacement field around the crack tip is fitted with the mode III Williams asymptotic expansion. The leading term of this expansion gives the stress intensity factor. Tracking it as the crack grows, against the crack tip position, gives the toughness Kc.\n\nTo validate the identification, the displacement field rebuilt from the fit is compared with the simulated field."
+          fr: "À chaque pas, le champ de déplacement simulé autour de la pointe est ajusté sur le développement asymptotique de Williams en mode III. Le terme principal de ce développement donne le facteur d'intensité de contraintes, et sa valeur critique au moment où la fissure avance donne la ténacité Kc.\n\nLe champ reconstruit par l'ajustement reproduit la forme du champ simulé : saut de déplacement de part et d'autre des lèvres de la fissure et décroissance loin de la pointe.",
+          en: "At each step, the simulated displacement field around the tip is fitted with the mode III Williams asymptotic expansion. The leading term of the expansion gives the stress intensity factor, and its critical value when the crack advances gives the toughness Kc.\n\nThe field rebuilt from the fit reproduces the shape of the simulated field: a displacement jump across the crack faces and a decay away from the tip."
         }},
-        { title: { fr: "Résultats", en: "Results" }, body: {
-          fr: "- Évolution du facteur d'intensité de contraintes avec la position de la pointe de fissure, et valeur de Kc (TODO : valeur et dispersion)\n- Bon accord entre champ ajusté et champ simulé (TODO : à confirmer, écart mesuré)\n- Film de la propagation de la fissure dans le réseau",
-          en: "- Stress intensity factor versus crack tip position, and value of Kc (TODO: value and scatter)\n- Agreement between fitted and simulated fields (TODO: confirm, measured error)\n- Film of the crack growing through the lattice"
+        { title: { fr: "Une ténacité constante pendant la propagation", en: "A constant toughness during crack growth" }, body: {
+          fr: "Sur les 20 pas, Kc reste pratiquement constant : sa valeur moyenne est d'environ 1,129 (en unités du réseau), et il ne varie qu'entre 1,127 et 1,131, soit moins de 0,3 % d'écart. C'est le comportement attendu d'une propriété du matériau, indépendante de la longueur de fissure, ce qui valide la démarche d'identification.",
+          en: "Over the 20 steps, Kc stays practically constant: its mean value is about 1.129 (in lattice units) and it only varies between 1.127 and 1.131, a spread of less than 0.3%. This is the expected behaviour of a material property, independent of crack length, which validates the identification method."
+        }},
+        { title: { fr: "Correction de la position de la pointe", en: "Correcting the crack tip position" }, body: {
+          fr: "Dans un réseau discret, la pointe « nominale » (le dernier lien cassé) ne coïncide pas exactement avec la singularité du champ. En laissant la position de la singularité libre dans l'ajustement :\n\n- la singularité se situe environ 0,35 à 0,39 unité en arrière de la pointe nominale\n- Kc corrigé vaut environ 1,138, soit près de 1 % de plus qu'avec la pointe nominale\n- les deux courbes de Kc oscillent de la même façon, ce qui suggère que la faible variation résiduelle vient de la position de la pointe par rapport aux mailles du réseau",
+          en: "In a discrete lattice, the \"nominal\" tip (the last broken link) does not exactly coincide with the singularity of the field. Leaving the singularity position free in the fit:\n\n- the singularity sits about 0.35 to 0.39 units behind the nominal tip\n- the corrected Kc is about 1.138, close to 1% higher than with the nominal tip\n- both Kc curves oscillate in the same way, which suggests the small residual variation comes from the tip position relative to the lattice cells"
         }}
       ],
+      galleryFit: "contain", // graphiques : image entière sur fond blanc dans les vignettes
       gallery: [
-        { src: "images/fracture-mechanics/cover.jpg", caption: { fr: "Champ de déplacement ajusté (Williams) en fin de propagation", en: "Fitted displacement field (Williams) at the end of crack growth" } },
-        // TODO : remets ces lignes (retire les //) quand les images sont déposées dans images/fracture-mechanics/
-        // { src: "images/fracture-mechanics/kc-vs-xtip.jpg", caption: { fr: "Facteur d'intensité de contraintes en fonction de la position de la pointe", en: "Stress intensity factor versus crack tip position" } },
-        // { src: "images/fracture-mechanics/fit-vs-sim.jpg", caption: { fr: "Champ de déplacement : ajusté (Williams) et simulé", en: "Displacement field: fitted (Williams) and simulated" } },
-        // { src: "images/fracture-mechanics/crack.jpg", caption: { fr: "Propagation de la fissure", en: "Crack growth" } },
-        // TODO (optionnel) : film de la propagation, ex. images/fracture-mechanics/crack.mp4
+        { src: "images/fracture-mechanics/simulated-displacement.jpg", caption: { fr: "Champ de déplacement simulé u(x, y) au début de la propagation (pointe en x = −16,45)", en: "Simulated displacement field u(x, y) at the start of crack growth (tip at x = −16.45)" } },
+        { src: "images/fracture-mechanics/cover.jpg", caption: { fr: "Champ reconstruit par l'ajustement de Williams en fin de propagation (pas 20/20, pointe en x = +16,45)", en: "Field rebuilt from the Williams fit at the end of crack growth (step 20/20, tip at x = +16.45)" } },
+        { src: "images/fracture-mechanics/kc-vs-xtip.jpg", caption: { fr: "Kc en fonction de la position de la pointe : constant à l'échelle (gauche), variations inférieures à 0,3 % (zoom, droite)", en: "Kc versus crack tip position: constant at full scale (left), variations under 0.3% (zoom, right)" } },
+        { src: "images/fracture-mechanics/tip-correction.jpg", caption: { fr: "Kc avec et sans correction de la pointe (gauche) et décalage de la singularité par rapport à la pointe nominale (droite)", en: "Kc with and without tip correction (left) and shift of the singularity relative to the nominal tip (right)" } }
       ]
     },
     {

@@ -431,6 +431,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; font-weight:
 .gallery .frame { --o: -6px; --m: 10px; --mark: var(--line-strong); }
 .gallery button:hover .frame, .gallery button:focus-visible .frame { --mark: var(--accent); }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); }
+.gallery .fit-contain img { object-fit: contain; background: #fff; }
 .gallery figcaption { font-size: 13px; color: var(--text-2); margin-top: 10px; }
 
 .lightbox { position: fixed; inset: 0; z-index: 60; background: rgba(10, 11, 13, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px; }

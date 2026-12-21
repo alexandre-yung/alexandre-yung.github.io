@@ -56,7 +56,7 @@ function render() {
   const gallery = project.gallery || [];
   document.getElementById("gallery-block").hidden = !gallery.length;
   document.getElementById("p-gallery").innerHTML = gallery
-    .map((g, i) => `<figure><button type="button" data-i="${i}"><span class="frame crop">${picture(g.src, tr(g.caption) || tr(project.title), 'loading="lazy" decoding="async" width="800" height="600"')}</span></button>${g.caption ? `<figcaption>${esc(tr(g.caption))}</figcaption>` : ""}</figure>`).join("");
+    .map((g, i) => `<figure${g.fit === "contain" || project.galleryFit === "contain" ? ' class="fit-contain"' : ""}><button type="button" data-i="${i}"><span class="frame crop">${picture(g.src, tr(g.caption) || tr(project.title), 'loading="lazy" decoding="async" width="800" height="600"')}</span></button>${g.caption ? `<figcaption>${esc(tr(g.caption))}</figcaption>` : ""}</figure>`).join("");
 
   const prev = DATA.projects[index - 1], next = DATA.projects[index + 1];
   document.getElementById("p-nav").innerHTML =
@@ -102,7 +102,7 @@ async function loadModel() {
   overlay.hidden = false;
   renderViewerChrome();
   try {
-    const { mountViewer } = await import("./viewer.js?v=20261221c");
+    const { mountViewer } = await import("./viewer.js?v=20261221e");
     viewer = await mountViewer(el, model.url, state => { viewerState = state; }, { up: project.modelUp });
     overlay.hidden = true;
     document.getElementById("viewer-tools").hidden = false;
