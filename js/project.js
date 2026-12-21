@@ -79,6 +79,7 @@ function renderViewerChrome() {
   // Pas de maillage (ou chargement impossible) : l'image de couverture prend la place du viewer
   const still = !model || viewerState === "error";
   block.classList.toggle("is-still", still);
+  block.classList.toggle("fit-contain", project.coverFit === "contain");
   document.getElementById("viewer-caption").hidden = still;
   if (still) {
     poster.hidden = false;
@@ -102,7 +103,7 @@ async function loadModel() {
   overlay.hidden = false;
   renderViewerChrome();
   try {
-    const { mountViewer } = await import("./viewer.js?v=20261221e");
+    const { mountViewer } = await import("./viewer.js?v=20261221h");
     viewer = await mountViewer(el, model.url, state => { viewerState = state; }, { up: project.modelUp });
     overlay.hidden = true;
     document.getElementById("viewer-tools").hidden = false;

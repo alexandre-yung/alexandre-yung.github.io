@@ -527,10 +527,10 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
       banner: "images/fracture-mechanics/cover.jpg",
       bannerStyle: "light",
       cover: "images/fracture-mechanics/cover.jpg",
+      coverFit: "contain",
       model: "",
       specs: [
-        { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet de groupe, ESILV", en: "Group project, ESILV" } },
-        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe (seule ligne encore masquée)
+        { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet en binôme, ESILV · travail à parts égales", en: "Pair project, ESILV · equal shares of the work" } },
         { label: { fr: "Outils", en: "Tools" }, value: "MATLAB" },
         { label: { fr: "Réseau", en: "Lattice" }, value: { fr: "Nid d'abeille 2D, 48 × 96", en: "2D honeycomb, 48 × 96" } },
         { label: { fr: "Chargement", en: "Loading" }, value: { fr: "Type CT (compact tension)", en: "CT type (compact tension)" } },
@@ -580,20 +580,24 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
         fr: "Simulation sous Ansys Fluent de l'écoulement derrière une marche descendante, en régime laminaire puis turbulent : maillage, mise en données, analyse de la zone de recirculation et du point de recollement.",
         en: "Ansys Fluent simulation of the flow past a backward-facing step, first laminar then turbulent: meshing, solver set-up, and analysis of the recirculation zone and reattachment point."
       },
-      highlight: "TODO", // TODO : résultat chiffré, ex. longueur de recollement { fr: "x_r / h = …", en: "x_r / h = …" }
+      highlight: { fr: "Re = 150 · recirculation résolue derrière la marche", en: "Re = 150 · recirculation resolved behind the step" },
       tags: ["CFD"],
-      banner: "images/backward-facing-step/cover.jpg",
-      cover: "images/backward-facing-step/cover.jpg",
+      banner: "images/backward-facing-step/static-pressure.png",
+      bannerStyle: "light",
+      cover: "images/backward-facing-step/static-pressure.png",
+      coverFit: "contain",   // image très allongée : affichée en entier sur la carte
+      galleryFit: "contain",
       model: "",
       specs: [
         { label: { fr: "Cadre", en: "Setting" }, value: { fr: "Projet de groupe, ESILV", en: "Group project, ESILV" } },
-        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part dans le groupe
-        { label: { fr: "Outils", en: "Tools" }, value: "Ansys Meshing · Ansys Fluent" },
+        { label: { fr: "Rôle", en: "Role" }, value: "TODO" }, // TODO : ta part (ou « binôme, parts égales » comme pour P-07)
+        { label: { fr: "Outils", en: "Tools" }, value: "Ansys Meshing · Ansys Fluent (2026 R1)" },
         { label: { fr: "Régimes", en: "Regimes" }, value: { fr: "Laminaire, puis turbulent", en: "Laminar, then turbulent" } },
-        { label: "Reynolds", value: "TODO" }, // TODO : nombre(s) de Reynolds simulés
+        { label: "Reynolds", value: { fr: "Re = 150 (cas laminaire)", en: "Re = 150 (laminar case)" } }, // TODO : ajouter le Re du cas turbulent
+        { label: { fr: "Maillage", en: "Mesh" }, value: { fr: "2D, quadrangles structurés, taille 5 × 10⁻² m", en: "2D, structured quads, 5 × 10⁻² m size" } },
+        { label: { fr: "Vitesse max.", en: "Peak velocity" }, value: { fr: "≈ 0,45 m/s (laminaire)", en: "≈ 0.45 m/s (laminar)" } },
         { label: { fr: "Turbulence", en: "Turbulence" }, value: "TODO" }, // TODO : modèle (k-ω SST, k-ε…)
-        { label: { fr: "Maillage", en: "Mesh" }, value: "TODO" }, // TODO : type et nombre de mailles
-        { label: { fr: "Recollement", en: "Reattachment" }, value: "TODO" } // TODO : x_r / h
+        { label: { fr: "Recollement", en: "Reattachment" }, value: "TODO" } // TODO : x_r / h pour chaque régime
       ],
       sections: [
         { title: { fr: "Le cas d'étude", en: "The test case" }, body: {
@@ -601,23 +605,27 @@ I'm looking for a 6-month final-year internship starting February 2027, in mecha
           en: "The backward-facing step is a reference case in computational fluid dynamics. The flow separates at the step corner, forms a recirculation zone, then reattaches to the wall further downstream. The reattachment point position is sensitive to the mesh and the model, which makes it a good case for learning to run and critique a simulation."
         }},
         { title: { fr: "Maillage", en: "Meshing" }, body: {
-          fr: "Maillage du domaine sous Ansys Meshing (TODO : type de mailles, nombre de mailles, zones raffinées).",
-          en: "Domain meshed in Ansys Meshing (TODO: element type, cell count, refined regions)."
+          fr: "Le domaine 2D (canal d'entrée, puis élargissement brusque au niveau de la marche) est maillé sous Ansys Meshing avec des quadrangles structurés. Le maillage est piloté par un dimensionnement d'arêtes et de faces, avec une taille d'élément de 5 × 10⁻² m (TODO : nombre de mailles et raffinement éventuel près du coin).",
+          en: "The 2D domain (inlet channel, then a sudden expansion at the step) is meshed in Ansys Meshing with structured quadrilaterals. The mesh is controlled by edge and face sizing, with a 5 × 10⁻² m element size (TODO: cell count and any refinement near the corner)."
         }},
         { title: { fr: "Mise en données sous Fluent", en: "Fluent set-up" }, body: {
-          fr: "- Calcul en régime laminaire, puis en régime turbulent (TODO : nombres de Reynolds et modèle de turbulence)\n- Conditions aux limites d'entrée, de sortie et de paroi (TODO : à préciser)",
-          en: "- Laminar run, then turbulent run (TODO: Reynolds numbers and turbulence model)\n- Inlet, outlet and wall boundary conditions (TODO: to specify)"
+          fr: "- Cas laminaire à Re = 150\n- Cas turbulent (TODO : nombre de Reynolds et modèle de turbulence)\n- Conditions aux limites d'entrée, de sortie et de paroi (TODO : à préciser)",
+          en: "- Laminar case at Re = 150\n- Turbulent case (TODO: Reynolds number and turbulence model)\n- Inlet, outlet and wall boundary conditions (TODO: to specify)"
         }},
-        { title: { fr: "Analyse", en: "Analysis" }, body: {
-          fr: "Pour chaque régime : champ de vitesse, lignes de courant dans la zone de recirculation et position du point de recollement (TODO : longueurs de recollement obtenues et comparaison éventuelle avec la littérature).",
-          en: "For each regime: velocity field, streamlines in the recirculation zone and reattachment point position (TODO: reattachment lengths obtained and any comparison with the literature)."
+        { title: { fr: "Résultats du cas laminaire", en: "Laminar case results" }, body: {
+          fr: "- En amont de la marche, l'écoulement présente un cœur rapide au centre du canal, avec une vitesse maximale d'environ 0,45 m/s\n- Au coin de la marche, l'écoulement décolle : une couche de cisaillement sépare le jet principal d'une zone de faible vitesse sous la marche\n- Les vecteurs vitesse montrent le tourbillon de recirculation, avec un écoulement de retour le long de la paroi inférieure\n- La pression statique atteint son minimum au coin de la marche (≈ −2,7 × 10⁻³ Pa), puis remonte en aval : l'élargissement ralentit l'écoulement, qui se réétale sur toute la hauteur du canal",
+          en: "- Upstream of the step, the flow has a fast core in the middle of the channel, with a peak velocity of about 0.45 m/s\n- At the step corner the flow separates: a shear layer divides the main jet from a low-velocity zone under the step\n- The velocity vectors show the recirculation vortex, with reverse flow along the bottom wall\n- Static pressure reaches its minimum at the step corner (≈ −2.7 × 10⁻³ Pa), then recovers downstream: the expansion slows the flow, which spreads back over the full channel height"
+        }},
+        { title: { fr: "Point de recollement", en: "Reattachment point" }, body: {
+          fr: "La longueur de la zone de recirculation, mesurée jusqu'au point où l'écoulement se recolle à la paroi inférieure, est l'indicateur principal du cas (TODO : longueurs de recollement x_r / h obtenues pour chaque régime, comparaison éventuelle avec la littérature).",
+          en: "The length of the recirculation zone, measured to the point where the flow reattaches to the bottom wall, is the key indicator of this case (TODO: reattachment lengths x_r / h obtained for each regime, and any comparison with the literature)."
         }}
       ],
       gallery: [
-        { src: "images/backward-facing-step/cover.jpg", caption: { fr: "Écoulement derrière la marche", en: "Flow past the step" } },
-        { src: "images/backward-facing-step/mesh.jpg", caption: { fr: "Maillage du domaine", en: "Domain mesh" } },
-        { src: "images/backward-facing-step/velocity.jpg", caption: { fr: "Champ de vitesse", en: "Velocity field" } },
-        { src: "images/backward-facing-step/recirculation.jpg", caption: { fr: "Zone de recirculation et point de recollement", en: "Recirculation zone and reattachment point" } }
+        { src: "images/backward-facing-step/mesh.png", caption: { fr: "Maillage structuré du domaine sous Ansys Meshing (cas laminaire, Re = 150)", en: "Structured mesh of the domain in Ansys Meshing (laminar case, Re = 150)" } },
+        { src: "images/backward-facing-step/velocity-magnitude.png", caption: { fr: "Norme de la vitesse : cœur rapide en amont, décollement au coin et zone lente sous la marche", en: "Velocity magnitude: fast core upstream, separation at the corner and slow zone under the step" } },
+        { src: "images/backward-facing-step/velocity-vectors.png", caption: { fr: "Vecteurs vitesse : tourbillon de recirculation et écoulement de retour derrière la marche", en: "Velocity vectors: recirculation vortex and reverse flow behind the step" } },
+        { src: "images/backward-facing-step/static-pressure.png", caption: { fr: "Pression statique : minimum au coin de la marche, puis remontée en aval", en: "Static pressure: minimum at the step corner, then recovery downstream" } }
       ]
     }
   ]

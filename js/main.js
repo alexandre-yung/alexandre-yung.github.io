@@ -247,7 +247,7 @@
     const hl = tr(p.highlight);
     return `
       <a class="card reveal" data-id="${esc(p.id)}" href="project.html?id=${encodeURIComponent(p.id)}${q}">
-        <div class="card-media crop">
+        <div class="card-media crop${p.coverFit === "contain" ? " fit-contain" : ""}">
           ${p.cover ? picture(p.cover, tr(p.title), 'loading="lazy" decoding="async" width="800" height="500"', "(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 380px") : placeholderSVG()}
           ${p.model ? `<span class="badge3d mono">${ui("card.model")}</span>` : ""}
         </div>

@@ -205,6 +205,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; font-weight:
 .card-media { aspect-ratio: 16 / 10; background: var(--bg-2); --o: -6px; --m: 10px; --mark: var(--line-strong); }
 .card-media > img, .card-media picture img { width: 100%; height: 100%; object-fit: cover; }
 .card:hover .card-media { --mark: var(--accent); }
+.card-media.fit-contain img { object-fit: contain; background: #eef0f3; }
 .badge3d {
   position: absolute; top: 10px; left: 10px; z-index: 3;
   font-size: 11px; background: rgba(17, 19, 22, 0.88); color: var(--text);
@@ -393,6 +394,7 @@ h1, h2, h3 { line-height: 1.12; margin: 0; letter-spacing: -0.02em; font-weight:
 .viewer-poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .is-still .viewer-poster { background: none !important; }
 .is-still .viewer-poster::before { display: none; }
+.fit-contain .viewer-poster img { object-fit: contain; background: #fff; }
 .viewer-overlay {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
   background: rgba(17, 19, 22, 0.75); font-size: 13px; color: var(--text-2); text-align: center; padding: 20px;
